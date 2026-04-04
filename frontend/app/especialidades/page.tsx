@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
   Factory,
   Settings,
@@ -117,11 +118,11 @@ export default function EspecialidadesPage() {
       <Menu />
 
       {/* Hero Section */}
-      <section className="relative text-[var(--text-white)] overflow-hidden min-h-[400px] lg:min-h-[500px] flex items-center">
+      <section className="relative text-(--text-white) overflow-hidden min-h-[400px] lg:min-h-[500px] flex items-center">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/solucoes-banner.png"
+            src="/solucoes-banner.jpg"
             alt="Especialidades AMG"
             fill
             className="object-cover"
@@ -132,7 +133,10 @@ export default function EspecialidadesPage() {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative z-10 w-full">
           <div className="text-center max-w-3xl mx-auto">
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6"
               style={{
                 backgroundColor: "var(--brand-primary-light)",
@@ -149,15 +153,25 @@ export default function EspecialidadesPage() {
               >
                 Nossas Especialidades
               </span>
-            </div>
-            <h1 className="text-4xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow-lg">
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow-lg"
+            >
               Soluções em
               <span style={{ color: "var(--brand-primary)" }}> Engenharia</span>
-            </h1>
-            <p className="text-lg lg:text-xl text-[var(--slate-200)] max-w-2xl mx-auto drop-shadow-md">
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-lg lg:text-xl text-[var(--slate-200)] max-w-2xl mx-auto drop-shadow-md"
+            >
               Oferecemos um portfólio completo de serviços especializados para
               atender às demandas do setor industrial com excelência.
-            </p>
+            </motion.p>
           </div>
         </div>
       </section>
@@ -167,9 +181,13 @@ export default function EspecialidadesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {specialties.map((specialty, index) => (
-              <div
+              <motion.div
                 key={index}
-                className="group bg-[var(--bg-white)] rounded-2xl p-8 shadow-sm border border-[var(--border-muted)] hover:shadow-lg hover:border-[var(--brand-primary)] transition-all"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05, duration: 0.4 }}
+                className="group bg-[var(--bg-white)] rounded-2xl p-8 shadow-sm border border-[var(--border-muted)] hover:shadow-md hover:border-[var(--brand-primary)] transition-all"
               >
                 <div
                   className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
@@ -200,7 +218,7 @@ export default function EspecialidadesPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -209,7 +227,13 @@ export default function EspecialidadesPage() {
       {/* Process Section */}
       <section className="py-20 bg-[var(--slate-50)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-16"
+          >
             <span
               className="font-semibold text-sm uppercase tracking-wider"
               style={{ color: "var(--brand-primary)" }}
@@ -219,7 +243,7 @@ export default function EspecialidadesPage() {
             <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mt-2">
               Como Trabalhamos
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid md:grid-cols-4 gap-8">
             {[
@@ -247,7 +271,14 @@ export default function EspecialidadesPage() {
                 description: "Medição de resultados e otimização contínua.",
               },
             ].map((item, index) => (
-              <div key={index} className="relative">
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.15, duration: 0.5 }}
+                className="relative"
+              >
                 <div
                   className="text-5xl font-bold mb-4"
                   style={{ color: "var(--brand-primary-light)" }}
@@ -265,7 +296,7 @@ export default function EspecialidadesPage() {
                     <ArrowRight className="text-[var(--slate-300)]" size={24} />
                   </div>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -275,7 +306,12 @@ export default function EspecialidadesPage() {
       <section className="py-20 bg-[var(--bg-white)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
               <span
                 className="font-semibold text-sm uppercase tracking-wider"
                 style={{ color: "var(--brand-primary)" }}
@@ -293,7 +329,14 @@ export default function EspecialidadesPage() {
 
               <div className="space-y-6">
                 {differentials.map((diff, index) => (
-                  <div key={index} className="flex items-start gap-4">
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1, duration: 0.4 }}
+                    className="flex items-start gap-4"
+                  >
                     <div
                       className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0"
                       style={{ backgroundColor: "var(--brand-primary-light)" }}
@@ -311,12 +354,16 @@ export default function EspecialidadesPage() {
                         {diff.description}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
-            <div
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
               className="rounded-2xl p-8 lg:p-12"
               style={{ backgroundColor: "var(--slate-900)" }}
             >
@@ -326,7 +373,7 @@ export default function EspecialidadesPage() {
               >
                 Solicite uma Proposta
               </h3>
-              <p className="text-[var(--slate-400)] mb-8">
+              <p className="text-slate-400 mb-8">
                 Entre em contato conosco para discutir seu projeto. Nossa equipe
                 está pronta para desenvolver a solução ideal para sua empresa.
               </p>
@@ -336,7 +383,7 @@ export default function EspecialidadesPage() {
                   href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20solicitar%20uma%20proposta%20para%20meu%20projeto"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between bg-[var(--slate-800)] hover:bg-[var(--brand-primary)] text-[var(--text-white)] p-4 rounded-lg transition-all group"
+                  className="flex items-center justify-between bg-slate-800 hover:text-slate-800 font-bold hover:bg-brand-primary text-(--text-white) p-4 rounded-lg transition-all group"
                 >
                   <span className="font-medium">Solicitar Proposta</span>
                   <ArrowRight
@@ -346,7 +393,7 @@ export default function EspecialidadesPage() {
                 </a>
                 <a
                   href="tel:+554799700333"
-                  className="flex items-center justify-between bg-[var(--slate-800)] hover:bg-[var(--slate-700)] text-[var(--text-white)] p-4 rounded-lg transition-all"
+                  className="flex items-center justify-between bg-slate-800 hover:text-slate-800 font-bold hover:bg-brand-primary text-(--text-white) p-4 rounded-lg transition-all"
                 >
                   <span className="font-medium">
                     Ligar para (47) 9 9970-0333
@@ -354,12 +401,12 @@ export default function EspecialidadesPage() {
                 </a>
                 <a
                   href="mailto:amg@amgengenharia.eng.br"
-                  className="flex items-center justify-between bg-[var(--slate-800)] hover:bg-[var(--slate-700)] text-[var(--text-white)] p-4 rounded-lg transition-all"
+                  className="flex items-center justify-between bg-slate-800 hover:text-slate-800 font-bold hover:bg-brand-primary text-(--text-white) p-4 rounded-lg transition-all"
                 >
                   <span className="font-medium">Enviar E-mail</span>
                 </a>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -367,26 +414,35 @@ export default function EspecialidadesPage() {
       {/* CTA Section */}
       <section className="py-20 bg-[var(--slate-50)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mb-4">
-            Vamos Começar seu Projeto?
-          </h2>
-          <p className="text-[var(--text-secondary)] mb-8 max-w-2xl mx-auto">
-            Nossa equipe está pronta para analisar suas necessidades e propor as
-            melhores soluções em engenharia industrial.
-          </p>
-          <a
-            href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20conhecer%20mais%20sobre%20as%20especialidades%20da%20AMG"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-0.5"
-            style={{
-              backgroundColor: "var(--brand-primary)",
-              color: "var(--text-primary)",
-            }}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
           >
-            Falar com Especialista
-            <ArrowRight size={20} />
-          </a>
+            <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mb-4">
+              Vamos Começar seu Projeto?
+            </h2>
+            <p className="text-[var(--text-secondary)] mb-8 max-w-2xl mx-auto">
+              Nossa equipe está pronta para analisar suas necessidades e propor
+              as melhores soluções em engenharia industrial.
+            </p>
+            <motion.a
+              href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20conhecer%20mais%20sobre%20as%20especialidades%20da%20AMG"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-lg transition-all"
+              style={{
+                backgroundColor: "var(--brand-primary)",
+                color: "var(--text-primary)",
+              }}
+            >
+              Falar com Especialista
+              <ArrowRight size={20} />
+            </motion.a>
+          </motion.div>
         </div>
       </section>
       <Footer />

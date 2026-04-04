@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   MapPin,
   Phone,
@@ -100,7 +101,10 @@ export default function ContatoPage() {
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative">
           <div className="text-center max-w-3xl mx-auto">
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
               className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6"
               style={{
                 backgroundColor: "var(--brand-primary-light)",
@@ -117,15 +121,25 @@ export default function ContatoPage() {
               >
                 Fale Conosco
               </span>
-            </div>
-            <h1 className="text-4xl lg:text-6xl font-bold leading-tight mb-6">
+            </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl lg:text-6xl font-bold leading-tight mb-6"
+            >
               Entre em
               <span style={{ color: "var(--brand-primary)" }}> Contato</span>
-            </h1>
-            <p className="text-lg lg:text-xl text-[var(--slate-400)] max-w-2xl mx-auto">
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-lg lg:text-xl text-[var(--slate-400)] max-w-2xl mx-auto"
+            >
               Estamos prontos para atender suas necessidades. Escolha o canal
               mais adequado e fale diretamente com nossa equipe especializada.
-            </p>
+            </motion.p>
           </div>
         </div>
       </section>
@@ -135,8 +149,12 @@ export default function ContatoPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {contactInfo.map((info, index) => (
-              <div
+              <motion.div
                 key={index}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05, duration: 0.4 }}
                 className="p-6 rounded-xl border border-[var(--border-muted)] hover:border-[var(--brand-primary)] hover:shadow-md transition-all"
               >
                 <div
@@ -164,7 +182,7 @@ export default function ContatoPage() {
                 <p className="text-[var(--text-secondary)] text-sm">
                   {info.subContent}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -173,7 +191,13 @@ export default function ContatoPage() {
       {/* Quick Contact Buttons */}
       <section className="py-20 bg-[var(--slate-50)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="text-center mb-12"
+          >
             <span
               className="font-semibold text-sm uppercase tracking-wider"
               style={{ color: "var(--brand-primary)" }}
@@ -183,15 +207,19 @@ export default function ContatoPage() {
             <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mt-2">
               Fale pelo WhatsApp
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {contactButtons.map((button, index) => (
-              <a
+              <motion.a
                 key={index}
                 href={whatsappUrl(button.text)}
                 target="_blank"
                 rel="noopener noreferrer"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05, duration: 0.4 }}
                 className="flex items-center justify-between p-6 rounded-xl transition-all group"
                 style={{
                   backgroundColor: button.color,
@@ -211,7 +239,7 @@ export default function ContatoPage() {
                   size={24}
                   className="group-hover:translate-x-1 transition-transform"
                 />
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>
@@ -222,7 +250,12 @@ export default function ContatoPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Form */}
-            <div>
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
               <span
                 className="font-semibold text-sm uppercase tracking-wider"
                 style={{ color: "var(--brand-primary)" }}
@@ -234,7 +267,10 @@ export default function ContatoPage() {
               </h2>
 
               {submitted ? (
-                <div
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3 }}
                   className="p-8 rounded-xl text-center"
                   style={{ backgroundColor: "var(--brand-primary-light)" }}
                 >
@@ -249,11 +285,16 @@ export default function ContatoPage() {
                   <p className="text-[var(--text-secondary)]">
                     Retornaremos em breve.
                   </p>
-                </div>
+                </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
-                    <div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0, duration: 0.4 }}
+                    >
                       <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
                         Nome *
                       </label>
@@ -267,8 +308,13 @@ export default function ContatoPage() {
                           setFormData({ ...formData, name: e.target.value })
                         }
                       />
-                    </div>
-                    <div>
+                    </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.1, duration: 0.4 }}
+                    >
                       <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
                         E-mail *
                       </label>
@@ -282,11 +328,16 @@ export default function ContatoPage() {
                           setFormData({ ...formData, email: e.target.value })
                         }
                       />
-                    </div>
+                    </motion.div>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-6">
-                    <div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.2, duration: 0.4 }}
+                    >
                       <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
                         Telefone
                       </label>
@@ -299,8 +350,13 @@ export default function ContatoPage() {
                           setFormData({ ...formData, phone: e.target.value })
                         }
                       />
-                    </div>
-                    <div>
+                    </motion.div>
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3, duration: 0.4 }}
+                    >
                       <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
                         Empresa
                       </label>
@@ -313,10 +369,15 @@ export default function ContatoPage() {
                           setFormData({ ...formData, company: e.target.value })
                         }
                       />
-                    </div>
+                    </motion.div>
                   </div>
 
-                  <div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.4, duration: 0.4 }}
+                  >
                     <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
                       Assunto *
                     </label>
@@ -335,9 +396,14 @@ export default function ContatoPage() {
                       <option value="parceria">Proposta de Parceria</option>
                       <option value="outro">Outro</option>
                     </select>
-                  </div>
+                  </motion.div>
 
-                  <div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.5, duration: 0.4 }}
+                  >
                     <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
                       Mensagem *
                     </label>
@@ -351,11 +417,17 @@ export default function ContatoPage() {
                         setFormData({ ...formData, message: e.target.value })
                       }
                     />
-                  </div>
+                  </motion.div>
 
-                  <button
+                  <motion.button
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.6, duration: 0.4 }}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
                     type="submit"
-                    className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-lg transition-all"
                     style={{
                       backgroundColor: "var(--brand-primary)",
                       color: "var(--text-primary)",
@@ -363,13 +435,19 @@ export default function ContatoPage() {
                   >
                     <Send size={18} />
                     Enviar Mensagem
-                  </button>
+                  </motion.button>
                 </form>
               )}
-            </div>
+            </motion.div>
 
             {/* Map & Social */}
-            <div className="space-y-8">
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="space-y-8"
+            >
               <div
                 className="rounded-2xl overflow-hidden h-80"
                 style={{ backgroundColor: "var(--slate-200)" }}
@@ -416,7 +494,7 @@ export default function ContatoPage() {
                   Acompanhe nossas novidades e projetos nas redes sociais.
                 </p>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>

@@ -79,10 +79,10 @@ export default function MenuComponent() {
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 return (
-                  <div key={link.href}>
+                  <motion.div key={link.href} className="relative">
                     <Link
                       href={link.href}
-                      className="relative text-sm font-medium py-5 group"
+                      className="relative text-sm font-medium py-5 px-2 group"
                       style={{
                         color: active
                           ? "var(--brand-primary)"
@@ -90,29 +90,34 @@ export default function MenuComponent() {
                       }}
                     >
                       <motion.span
-                        className="transition-colors duration-300"
+                        className="relative z-10 transition-colors duration-300 group-hover:text-[var(--brand-primary)]"
                         whileHover={{ y: -2 }}
                         transition={{ duration: 0.2 }}
                       >
                         {link.label}
                       </motion.span>
-
-                      {/* Animated underline indicator */}
-                      <motion.span
-                        className="absolute bottom-3 left-0 right-0 h-0.5 rounded-full"
-                        style={{ backgroundColor: "var(--brand-primary)" }}
-                        initial={false}
-                        animate={{
-                          scaleX: active ? 1 : 0,
-                          opacity: active ? 1 : 0,
-                        }}
-                        transition={{
-                          duration: 0.3,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                      />
                     </Link>
-                  </div>
+
+                    {/* Animated underline indicator - shows on active AND hover */}
+                    <motion.span
+                      className="absolute -bottom-0 left-2 right-2 h-0.5 rounded-full origin-left"
+                      style={{ backgroundColor: "var(--brand-primary)" }}
+                      initial={false}
+                      animate={{
+                        scaleX: active ? 1 : 0,
+                        opacity: active ? 1 : 0,
+                      }}
+                      whileHover={{
+                        scaleX: 1,
+                        opacity: 1,
+                        transition: { duration: 0.2 },
+                      }}
+                      transition={{
+                        duration: 0.3,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    />
+                  </motion.div>
                 );
               })}
             </nav>
