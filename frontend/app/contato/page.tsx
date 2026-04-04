@@ -1,0 +1,426 @@
+"use client";
+
+import { useState } from "react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Send,
+  CheckCircle2,
+  ArrowRight,
+  Globe,
+} from "lucide-react";
+import Menu from "../components/Menu";
+import Footer from "../components/Footer";
+
+const contactInfo = [
+  {
+    icon: MapPin,
+    title: "Endereço",
+    content: "Avenida Martin Luther, 111 – Sala 405",
+    subContent: "Blumenau – Santa Catarina",
+  },
+  {
+    icon: Phone,
+    title: "Telefone",
+    content: "(47) 9 9970-0333",
+    subContent: "WhatsApp disponível",
+    href: "tel:+554799700333",
+  },
+  {
+    icon: Mail,
+    title: "E-mail",
+    content: "amg@amgengenharia.eng.br",
+    subContent: "Respondemos em até 24h",
+    href: "mailto:amg@amgengenharia.eng.br",
+  },
+  {
+    icon: Clock,
+    title: "Horário",
+    content: "Segunda a Sexta",
+    subContent: "08:00 às 18:00",
+  },
+];
+
+const contactButtons = [
+  {
+    label: "Orçamento",
+    text: "Gostaria de solicitar um orçamento.",
+    color: "var(--brand-primary)",
+  },
+  {
+    label: "Engenharia",
+    text: "Gostaria de solicitar apoio à equipe de Engenharia da AMG.",
+    color: "var(--slate-800)",
+  },
+  {
+    label: "Suporte Técnico",
+    text: "Gostaria de solicitar suporte técnico à AMG",
+    color: "var(--slate-800)",
+  },
+];
+
+export default function ContatoPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    subject: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Simulate form submission
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 3000);
+  };
+
+  const whatsappUrl = (text: string) =>
+    `https://api.whatsapp.com/send?phone=554799700333&text=${encodeURIComponent(text)}`;
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-white)]">
+      {/* Menu Component */}
+      <Menu />
+
+      {/* Hero Section */}
+      <section className="relative bg-[var(--slate-900)] text-[var(--text-white)] overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 60% 40%, rgba(240, 196, 45, 0.15) 0%, transparent 50%)",
+            }}
+          />
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative">
+          <div className="text-center max-w-3xl mx-auto">
+            <div
+              className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6"
+              style={{
+                backgroundColor: "var(--brand-primary-light)",
+                border: "1px solid var(--brand-primary-border)",
+              }}
+            >
+              <span
+                className="w-2 h-2 rounded-full animate-pulse"
+                style={{ backgroundColor: "var(--brand-primary)" }}
+              />
+              <span
+                className="text-sm font-medium"
+                style={{ color: "var(--brand-primary)" }}
+              >
+                Fale Conosco
+              </span>
+            </div>
+            <h1 className="text-4xl lg:text-6xl font-bold leading-tight mb-6">
+              Entre em
+              <span style={{ color: "var(--brand-primary)" }}> Contato</span>
+            </h1>
+            <p className="text-lg lg:text-xl text-[var(--slate-400)] max-w-2xl mx-auto">
+              Estamos prontos para atender suas necessidades. Escolha o canal
+              mais adequado e fale diretamente com nossa equipe especializada.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Cards */}
+      <section className="py-20 bg-[var(--bg-white)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {contactInfo.map((info, index) => (
+              <div
+                key={index}
+                className="p-6 rounded-xl border border-[var(--border-muted)] hover:border-[var(--brand-primary)] hover:shadow-md transition-all"
+              >
+                <div
+                  className="w-12 h-12 rounded-lg flex items-center justify-center mb-4"
+                  style={{ backgroundColor: "var(--brand-primary-light)" }}
+                >
+                  <info.icon
+                    style={{ color: "var(--brand-primary)" }}
+                    size={24}
+                  />
+                </div>
+                <h3 className="font-semibold text-[var(--text-primary)] mb-1">
+                  {info.title}
+                </h3>
+                {info.href ? (
+                  <a
+                    href={info.href}
+                    className="text-[var(--brand-primary)] hover:underline block"
+                  >
+                    {info.content}
+                  </a>
+                ) : (
+                  <p className="text-[var(--text-primary)]">{info.content}</p>
+                )}
+                <p className="text-[var(--text-secondary)] text-sm">
+                  {info.subContent}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Contact Buttons */}
+      <section className="py-20 bg-[var(--slate-50)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <span
+              className="font-semibold text-sm uppercase tracking-wider"
+              style={{ color: "var(--brand-primary)" }}
+            >
+              Contato Direto
+            </span>
+            <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mt-2">
+              Fale pelo WhatsApp
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {contactButtons.map((button, index) => (
+              <a
+                key={index}
+                href={whatsappUrl(button.text)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between p-6 rounded-xl transition-all group"
+                style={{
+                  backgroundColor: button.color,
+                  color:
+                    button.color === "var(--brand-primary)"
+                      ? "var(--text-primary)"
+                      : "var(--text-white)",
+                }}
+              >
+                <div>
+                  <span className="font-semibold text-lg">{button.label}</span>
+                  <p className="text-sm opacity-80">
+                    Clique para iniciar conversa
+                  </p>
+                </div>
+                <ArrowRight
+                  size={24}
+                  className="group-hover:translate-x-1 transition-transform"
+                />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Form */}
+      <section className="py-20 bg-[var(--bg-white)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Form */}
+            <div>
+              <span
+                className="font-semibold text-sm uppercase tracking-wider"
+                style={{ color: "var(--brand-primary)" }}
+              >
+                Formulário
+              </span>
+              <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mt-2 mb-6">
+                Envie sua Mensagem
+              </h2>
+
+              {submitted ? (
+                <div
+                  className="p-8 rounded-xl text-center"
+                  style={{ backgroundColor: "var(--brand-primary-light)" }}
+                >
+                  <CheckCircle2
+                    size={48}
+                    style={{ color: "var(--brand-primary)" }}
+                    className="mx-auto mb-4"
+                  />
+                  <h3 className="text-xl font-semibold text-[var(--text-primary)] mb-2">
+                    Mensagem Enviada!
+                  </h3>
+                  <p className="text-[var(--text-secondary)]">
+                    Retornaremos em breve.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
+                        Nome *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        className="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] outline-none transition-all"
+                        placeholder="Seu nome"
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
+                        E-mail *
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        className="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] outline-none transition-all"
+                        placeholder="seu@email.com"
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
+                        Telefone
+                      </label>
+                      <input
+                        type="tel"
+                        className="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] outline-none transition-all"
+                        placeholder="(00) 00000-0000"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
+                        Empresa
+                      </label>
+                      <input
+                        type="text"
+                        className="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] outline-none transition-all"
+                        placeholder="Nome da empresa"
+                        value={formData.company}
+                        onChange={(e) =>
+                          setFormData({ ...formData, company: e.target.value })
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
+                      Assunto *
+                    </label>
+                    <select
+                      required
+                      className="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] outline-none transition-all bg-[var(--bg-white)]"
+                      value={formData.subject}
+                      onChange={(e) =>
+                        setFormData({ ...formData, subject: e.target.value })
+                      }
+                    >
+                      <option value="">Selecione um assunto</option>
+                      <option value="orcamento">Solicitar Orçamento</option>
+                      <option value="engenharia">Apoio Engenharia</option>
+                      <option value="suporte">Suporte Técnico</option>
+                      <option value="parceria">Proposta de Parceria</option>
+                      <option value="outro">Outro</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-[var(--text-primary)] mb-2">
+                      Mensagem *
+                    </label>
+                    <textarea
+                      required
+                      rows={5}
+                      className="w-full px-4 py-3 rounded-lg border border-[var(--border-light)] focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)] outline-none transition-all resize-none"
+                      placeholder="Descreva sua necessidade..."
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-0.5"
+                    style={{
+                      backgroundColor: "var(--brand-primary)",
+                      color: "var(--text-primary)",
+                    }}
+                  >
+                    <Send size={18} />
+                    Enviar Mensagem
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* Map & Social */}
+            <div className="space-y-8">
+              <div
+                className="rounded-2xl overflow-hidden h-80"
+                style={{ backgroundColor: "var(--slate-200)" }}
+              >
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.5!2d-49.09!3d-26.92!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94df1f1f1f1f1f1f%3A0x1f1f1f1f1f1f1f1f!2sAv.%20Martin%20Luther%2C%20111%20-%20Blumenau%2C%20SC!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+
+              <div
+                className="p-8 rounded-2xl"
+                style={{ backgroundColor: "var(--slate-900)" }}
+              >
+                <h3 className="text-xl font-semibold text-[var(--text-white)] mb-4">
+                  Siga-nos
+                </h3>
+                <div className="flex gap-4">
+                  <a
+                    href="https://www.linkedin.com/company/amg-solu%C3%A7%C3%B5es-em-engenharia/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 rounded-lg flex items-center justify-center transition-colors"
+                    style={{ backgroundColor: "var(--slate-800)" }}
+                  >
+                    <Globe size={24} className="text-[var(--text-white)]" />
+                  </a>
+                  <a
+                    href="https://www.facebook.com/profile.php?id=100078754160251"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 rounded-lg flex items-center justify-center transition-colors"
+                    style={{ backgroundColor: "var(--slate-800)" }}
+                  >
+                    <Globe size={24} className="text-[var(--text-white)]" />
+                  </a>
+                </div>
+                <p className="text-[var(--slate-400)] mt-4 text-sm">
+                  Acompanhe nossas novidades e projetos nas redes sociais.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <Footer />
+    </div>
+  );
+}
