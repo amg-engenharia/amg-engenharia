@@ -15,13 +15,21 @@ import {
   TrendingUp,
   Clock,
   Shield,
-  Zap,
   Users,
   Phone,
   Calendar,
   Sparkles,
   AlertCircle,
   X,
+  Wrench,
+  Settings,
+  Building2,
+  FileCheck,
+  HardHat,
+  Flame,
+  Maximize2,
+  Layers,
+  ClipboardCheck,
 } from "lucide-react";
 import Footer from "../components/Footer";
 
@@ -194,32 +202,25 @@ function GiftIcon() {
   );
 }
 
-const painPoints = [
-  {
-    icon: Clock,
-    title: "Paradas não programadas",
-    description:
-      "Suas instalações param de funcionar no momento mais crítico, prejudicando prazos de entrega",
-  },
-  {
-    icon: TrendingUp,
-    title: "Custos operacionais elevados",
-    description:
-      "Manutenções corretivas frequentes consomem o orçamento que deveria ir para crescimento",
-  },
-  {
-    icon: Shield,
-    title: "Riscos de segurança",
-    description:
-      "Instalações elétricas e mecânicas desatualizadas colocam sua equipe e patrimônio em risco",
-  },
-  {
-    icon: Zap,
-    title: "Baixa eficiência energética",
-    description:
-      "Sua planta consome mais energia do que deveria, reduzindo a competitividade",
-  },
-];
+function RocketIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+    </svg>
+  );
+}
 
 const transformations = [
   {
@@ -269,29 +270,60 @@ const testimonials = [
 
 const faqs = [
   {
-    question: "Qual o prazo médio para projetos de instalações industriais?",
+    question: "Quais tipos de serviços de infraestrutura a AMG realiza?",
     answer:
-      "O cronograma varia conforme a complexidade. Reformas pontuais em plantas fabris levam 4-8 semanas, ampliações médias de 2-4 meses, e grandes reestruturações de complexos industriais de 4-12 meses. Sempre estabelecemos cronogramas realistas e metas de entrega claras.",
+      "Nossa expertise abrange todo o ecossistema industrial: reformas e ampliações estruturais, adequação de layouts fabris, recuperação de pisos de alta resistência, sistemas de linha de vida (NR-35), inspeção de vasos de pressão (NR-13), redes de utilidades (ar comprimido/gás) e adequações de PPCI. Atendemos galpões, indústrias, transportadoras e comércios de grande porte. Se o seu desafio envolve engenharia de infraestrutura, nós temos a solução.",
   },
   {
-    question: "É possível expandir sem parar a produção?",
+    question: "A AMG atende reformas residenciais ou prediais comuns?",
     answer:
-      "Absolutamente. É nossa especialidade. Desenvolvemos estratégias de implantação faseada que minimizam impactos na operação, frequentemente executando obras em turnos alternativos ou áreas isoladas para manter sua unidade produtiva funcionando.",
+      "Não. Nosso foco é estritamente industrial, comercial de grande porte e logístico. Somos especialistas nas exigências e normas de segurança (NRs) que esses ambientes exigem. Por sermos focados em continuidade operacional e ambientes de alta complexidade, não realizamos serviços em residências ou condomínios residenciais.",
   },
   {
-    question: "Como é estruturada a proposta comercial?",
+    question: "Vocês trabalham com o estabelecimento em operação?",
     answer:
-      "Iniciamos com uma visita técnica sem compromisso para avaliar suas instalações. Em até 48 horas, você recebe uma proposta detalhada contendo escopo técnico, cronograma de execução e investimento necessário. Transparência total desde o primeiro contato.",
+      "Sim. Nossa metodologia de planejamento permite trabalhar em paralelo à sua produção, garantindo segurança para seus colaboradores e zero interrupção no fluxo de carga. Realizamos isolamento de poeira e ruído, respeitando seus turnos de trabalho.",
   },
   {
-    question: "As instalações atendem normas regulamentadoras?",
+    question: "O serviço inclui a emissão de ART?",
     answer:
-      "Total conformidade garantida. Todos os projetos seguem rigorosamente as NRs (Normas Regulamentadoras), ABNT NBRs e códigos municipais. Entregamos laudos técnicos, ART's e toda documentação necessária para operação legal e segura.",
+      "Sim. Como empresa de engenharia registrada no CREA, todas as nossas intervenções são acompanhadas da Anotação de Responsabilidade Técnica (ART), garantindo sua proteção jurídica e a segurança necessária para auditorias.",
   },
   {
-    question: "Existe garantia nos projetos executados?",
+    question: "Qual a área de atendimento da AMG?",
     answer:
-      "Oferecemos garantia de 12 meses em toda obra civil e instalações, com suporte técnico contínuo. Também disponibilizamos planos de manutenção preventiva customizados para maximizar a vida útil dos ativos da sua planta.",
+      "Atuamos predominantemente na região Sul (SC, PR, RS) com capacidade de mobilização nacional para projetos de grande porte. Nossa equipe técnica está preparada para deslocamentos estratégicos conforme a complexidade da obra.",
+  },
+  {
+    question: "Qual o prazo de mobilização para início das obras?",
+    answer:
+      "Após aprovação da proposta e emissão da ART, nossa equipe está mobilizada em até 7 dias úteis. Para emergências e adequações urgentes, temos protocolos acelerados de ativação de equipe.",
+  },
+  {
+    question: "Vocês executam trabalhos em altura e espaço confinado?",
+    answer:
+      "Sim, nossas equipes são certificadas para trabalhos em altura (NR-35) e operações em espaços confinados (NR-33), com todos os equipamentos de segurança certificados e equipes treinadas em SIPAT.",
+  },
+];
+
+const authorityPoints = [
+  {
+    icon: Shield,
+    title: "Segurança Jurídica",
+    description:
+      "Todas as obras com ART emitida e laudos técnicos. Sua empresa protegida em auditorias e vistorias.",
+  },
+  {
+    icon: Clock,
+    title: "Mínimo Impacto Operacional",
+    description:
+      "Planejamento por etapas com isolamento de poeira e ruído. Sua produção não para enquanto evoluímos sua estrutura.",
+  },
+  {
+    icon: FileCheck,
+    title: "Gestão Descomplicada",
+    description:
+      "Dossiê técnico completo entregue ao final: relatórios fotográficos, memoriais descritivos e toda documentação de ativos.",
   },
 ];
 
@@ -393,23 +425,37 @@ export default function InfraestruturaIndustrialPage() {
                   transition={{ duration: 0.7, delay: 0.1 }}
                   className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
                 >
-                  Suas instalações industriais estão{" "}
+                  Engenharia de Infraestrutura Industrial:{" "}
                   <span className="text-[var(--brand-primary)]">
-                    limitando seus resultados
-                  </span>
-                  ?
+                    Evolua seu espaço
+                  </span>{" "}
+                  sem interromper sua produtividade
                 </motion.h1>
 
                 <motion.p
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, delay: 0.2 }}
-                  className="text-lg sm:text-xl text-white/70 mb-8 max-w-xl"
+                  className="text-lg sm:text-xl text-white/70 mb-4 max-w-xl"
                 >
-                  Plantas fabris obsoletas, manutenções emergenciais e layouts
-                  ineficientes erodem sua margem de lucro mensalmente. Conheça a
-                  metodologia que já ajudou mais de 150 empresários a
-                  transformarem seus complexos industriais.
+                  Soluções completas em reformas, ampliações e adequações
+                  normativas para indústrias, armazéns e logística. Engenharia
+                  consultiva com
+                  <strong className="text-[var(--brand-primary)]">
+                    {" "}
+                    Inteligência Operacional Integrada
+                  </strong>
+                  .
+                </motion.p>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.25 }}
+                  className="text-sm text-white/50 mb-8 max-w-xl"
+                >
+                  ⚠️ Atendimento exclusivo B2B. Não realizamos serviços
+                  residenciais.
                 </motion.p>
 
                 {/* Social Proof */}
@@ -447,15 +493,15 @@ export default function InfraestruturaIndustrialPage() {
                   className="flex flex-wrap gap-4"
                 >
                   <motion.a
-                    href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20meu%20diagnóstico%20gratuito"
+                    href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Diagnóstico%20de%20Infraestrutura"
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="inline-flex items-center gap-2 bg-[var(--brand-primary)] text-[var(--slate-900)] px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-[var(--brand-primary)]/25"
                   >
-                    <Phone size={20} />
-                    Quero Diagnóstico Gratuito
+                    <RocketIcon />
+                    SOLICITAR DIAGNÓSTICO DE INFRAESTRUTURA
                   </motion.a>
                 </motion.div>
               </div>
@@ -617,7 +663,7 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
-      {/* Desafios Section - Design sofisticado */}
+      {/* Seção de Dores - O Caos vs. A Tranquilidade */}
       <section className="py-24 bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -627,43 +673,596 @@ export default function InfraestruturaIndustrialPage() {
             className="text-center mb-16"
           >
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-medium text-sm mb-4">
-              <AlertCircle size={16} />
-              Diagnóstico de Gestão Industrial
+              <AlertCircle size={16} />O Problema que Resolvemos
+            </span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-4xl mx-auto leading-tight">
+              Obras que param sua operação custam caro.
+              <br />
+              <span className="text-brand-primary">
+                Obras amadoras custam uma fortuna.
+              </span>
+            </h2>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* O Caos - Problemas */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-red-500/10 rounded-3xl p-8 border border-red-500/20"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
+                  <Flame size={24} className="text-red-400" />
+                </div>
+                <h3 className="text-xl font-bold text-red-400">O Caos</h3>
+              </div>
+              <ul className="space-y-5">
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-red-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <X size={14} className="text-red-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white mb-1">
+                      Risco à Produção
+                    </h4>
+                    <p className="text-slate-400 text-sm">
+                      O medo de que uma reforma de piso ou telhado interrompa o
+                      fluxo da sua expedição ou linha fabril.
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-red-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <X size={14} className="text-red-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white mb-1">
+                      Insegurança Técnica
+                    </h4>
+                    <p className="text-slate-400 text-sm">
+                      A frustração com fornecedores que não dominam as NRs (10,
+                      13, 18, 35) e não emitem ART.
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-red-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <X size={14} className="text-red-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white mb-1">
+                      Gestão de Riscos
+                    </h4>
+                    <p className="text-slate-400 text-sm">
+                      O pavor de um acidente de trabalho por falta de
+                      dispositivos de segurança certificados.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </motion.div>
+
+            {/* A Tranquilidade - Soluções */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-green-500/10 rounded-3xl p-8 border border-green-500/20"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center">
+                  <Shield size={24} className="text-green-400" />
+                </div>
+                <h3 className="text-xl font-bold text-green-400">
+                  A Tranquilidade
+                </h3>
+              </div>
+              <ul className="space-y-5">
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-green-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle2 size={14} className="text-green-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white mb-1">
+                      Continuidade Garantida
+                    </h4>
+                    <p className="text-slate-400 text-sm">
+                      Planejamento por etapas com isolamento de poeira e ruído.
+                      Sua operação não para.
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-green-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle2 size={14} className="text-green-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white mb-1">
+                      Rastreabilidade Técnica
+                    </h4>
+                    <p className="text-slate-400 text-sm">
+                      Dossiê completo com relatórios fotográficos, laudos de
+                      conformidade e ART emitida.
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-green-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle2 size={14} className="text-green-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white mb-1">
+                      Segurança Jurídica
+                    </h4>
+                    <p className="text-slate-400 text-sm">
+                      Todas as NRs atendidas: NR-10, NR-13, NR-18, NR-35.
+                      Proteção total para seu negócio.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ecossistema de Serviços - Os 4 Pilares */}
+      <section className="py-24 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-medium text-sm mb-4">
+              <Settings size={16} />
+              Ecossistema de Serviços
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-3xl mx-auto leading-tight">
-              Sua planta industrial pode estar comprometendo seus resultados
+              Soluções completas para seu ativo industrial
             </h2>
-            <p className="text-slate-400 text-lg mt-4 max-w-2xl mx-auto">
-              Empresários que administram complexos fabris enfrentam desafios
-              diários que impactam diretamente no lucro e na competitividade
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Pilar 1: Adaptação e Evolução */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-slate-900 rounded-2xl p-8 border border-slate-700 hover:border-brand-primary/30 transition-all group"
+            >
+              <div className="w-14 h-14 rounded-xl bg-brand-primary/20 flex items-center justify-center mb-6 group-hover:bg-brand-primary/30 transition-colors">
+                <Maximize2 size={28} className="text-brand-primary" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">
+                1. Adaptação e Evolução
+              </h3>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Alterações de layout fabril e linhas de produção
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Novos mezaninos metálicos (cálculo de Carga Máxima)
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Ampliações de galpões e estruturas existentes
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Montagem de infraestrutura para novas plantas
+                </li>
+              </ul>
+            </motion.div>
+
+            {/* Pilar 2: Manutenção e Recuperação */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-slate-900 rounded-2xl p-8 border border-slate-700 hover:border-brand-primary/30 transition-all group"
+            >
+              <div className="w-14 h-14 rounded-xl bg-brand-primary/20 flex items-center justify-center mb-6 group-hover:bg-brand-primary/30 transition-colors">
+                <Wrench size={28} className="text-brand-primary" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">
+                2. Manutenção e Recuperação
+              </h3>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Estanqueidade e vedação de coberturas industriais
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Recuperação de pisos industriais de alta resistência
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Proteção anticorrosiva de fachadas metálicas
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Impermeabilização e tratamento de trincas
+                </li>
+              </ul>
+            </motion.div>
+
+            {/* Pilar 3: Sistemas de Segurança e Utilidades */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="bg-slate-900 rounded-2xl p-8 border border-slate-700 hover:border-brand-primary/30 transition-all group"
+            >
+              <div className="w-14 h-14 rounded-xl bg-brand-primary/20 flex items-center justify-center mb-6 group-hover:bg-brand-primary/30 transition-colors">
+                <HardHat size={28} className="text-brand-primary" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">
+                3. Sistemas de Segurança e Utilidades
+              </h3>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Instalação e certificação de Linhas de Vida (NR-35)
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Inspeção de Vasos de Pressão e Caldeiras (NR-13)
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Redes de ar comprimido, gás e utilidades industriais
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Dispositivos de proteção coletiva e individual
+                </li>
+              </ul>
+            </motion.div>
+
+            {/* Pilar 4: Adequação Normativa */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="bg-slate-900 rounded-2xl p-8 border border-slate-700 hover:border-brand-primary/30 transition-all group"
+            >
+              <div className="w-14 h-14 rounded-xl bg-brand-primary/20 flex items-center justify-center mb-6 group-hover:bg-brand-primary/30 transition-colors">
+                <FileCheck size={28} className="text-brand-primary" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3">
+                4. Adequação Normativa
+              </h3>
+              <ul className="space-y-2 text-slate-400 text-sm">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Reformas para atendimento CBMSC (PPCI)
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Adequação a normas sanitárias e de vigilância
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Acessibilidade e sinalização de emergência
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Emissão de ART e laudos técnicos obrigatórios
+                </li>
+              </ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tabela de Planos Estratégicos */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-medium text-sm mb-4">
+              <Layers size={16} />
+              Soluções sob Medida
+            </span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+              Planos para o ciclo de vida do seu ativo
+            </h2>
+            <p className="text-slate-600 max-w-2xl mx-auto">
+              Estratégias específicas para cada fase da sua operação industrial
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {painPoints.map((pain, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-slate-800/50 backdrop-blur rounded-2xl p-6 border border-slate-700 hover:border-brand-primary/30 transition-colors"
-              >
-                <div className="w-12 h-12 rounded-xl bg-slate-700 flex items-center justify-center mb-4">
-                  <pain.icon size={24} className="text-slate-300" />
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Plano Care */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-slate-50 rounded-3xl p-8 border-2 border-slate-200 hover:border-brand-primary/30 transition-all"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                  <ClipboardCheck size={24} className="text-blue-600" />
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">
-                  {pain.title}
-                </h3>
-                <p className="text-slate-400 text-sm">{pain.description}</p>
-              </motion.div>
-            ))}
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Plano Care
+                  </h3>
+                  <p className="text-sm text-slate-500">Manutenção & Ativos</p>
+                </div>
+              </div>
+              <p className="text-slate-600 text-sm mb-6">
+                Ideal para:{" "}
+                <strong className="text-slate-900">
+                  Logística e Transportadoras
+                </strong>
+              </p>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-blue-600 shrink-0 mt-0.5"
+                  />
+                  Telhados e estanqueidade
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-blue-600 shrink-0 mt-0.5"
+                  />
+                  Pisos de alta resistência
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-blue-600 shrink-0 mt-0.5"
+                  />
+                  Pintura e proteção anticorrosiva
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-blue-600 shrink-0 mt-0.5"
+                  />
+                  Manutenções preventivas programadas
+                </li>
+              </ul>
+              <div className="pt-6 border-t border-slate-200">
+                <p className="text-sm text-slate-500 mb-4">
+                  <strong className="text-slate-900">Diferencial:</strong>{" "}
+                  Preservação Patrimonial
+                </p>
+                <motion.a
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Care"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="block w-full text-center py-3 px-4 bg-blue-600 text-white rounded-xl font-semibold text-sm"
+                >
+                  Consultar Plano Care
+                </motion.a>
+              </div>
+            </motion.div>
+
+            {/* Plano Evolution */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-slate-50 rounded-3xl p-8 border-2 border-brand-primary/30 shadow-xl relative"
+            >
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                <span className="bg-brand-primary text-slate-900 px-4 py-1 rounded-full text-xs font-bold">
+                  MAIS POPULAR
+                </span>
+              </div>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-brand-primary/20 flex items-center justify-center">
+                  <TrendingUp size={24} className="text-brand-primary" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Plano Evolution
+                  </h3>
+                  <p className="text-sm text-slate-500">Layout & Expansão</p>
+                </div>
+              </div>
+              <p className="text-slate-600 text-sm mb-6">
+                Ideal para:{" "}
+                <strong className="text-slate-900">
+                  Indústrias em Crescimento
+                </strong>
+              </p>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Mezaninos e novas linhas de produção
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Ampliações de galpões
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Otimização de layout fabril
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-brand-primary shrink-0 mt-0.5"
+                  />
+                  Cálculo estrutural e Carga Máxima
+                </li>
+              </ul>
+              <div className="pt-6 border-t border-slate-200">
+                <p className="text-sm text-slate-500 mb-4">
+                  <strong className="text-slate-900">Diferencial:</strong> Ganho
+                  de Produtividade
+                </p>
+                <motion.a
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Evolution"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="block w-full text-center py-3 px-4 bg-brand-primary text-slate-900 rounded-xl font-bold text-sm"
+                >
+                  Consultar Plano Evolution
+                </motion.a>
+              </div>
+            </motion.div>
+
+            {/* Plano Compliance */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="bg-slate-50 rounded-3xl p-8 border-2 border-slate-200 hover:border-red-500/30 transition-all"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
+                  <Shield size={24} className="text-red-600" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-slate-900">
+                    Plano Compliance
+                  </h3>
+                  <p className="text-sm text-slate-500">Segurança & Normas</p>
+                </div>
+              </div>
+              <p className="text-slate-600 text-sm mb-6">
+                Ideal para:{" "}
+                <strong className="text-slate-900">Áreas de EHS e Risco</strong>
+              </p>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-red-600 shrink-0 mt-0.5"
+                  />
+                  Linha de Vida e NR-35
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-red-600 shrink-0 mt-0.5"
+                  />
+                  NR-13 (Vasos de Pressão)
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-red-600 shrink-0 mt-0.5"
+                  />
+                  PPCI e CBMSC
+                </li>
+                <li className="flex items-start gap-2 text-sm text-slate-700">
+                  <CheckCircle2
+                    size={16}
+                    className="text-red-600 shrink-0 mt-0.5"
+                  />
+                  Laudos técnicos e ART
+                </li>
+              </ul>
+              <div className="pt-6 border-t border-slate-200">
+                <p className="text-sm text-slate-500 mb-4">
+                  <strong className="text-slate-900">Diferencial:</strong>{" "}
+                  Proteção Jurídica (ART)
+                </p>
+                <motion.a
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Inspeção%20Técnica%20NR-13%20ou%20NR-35"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="block w-full text-center py-3 px-4 bg-red-600 text-white rounded-xl font-semibold text-sm"
+                >
+                  Solicitar Inspeção Técnica
+                </motion.a>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* Transformações - Resultados Estratégicos */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -770,8 +1369,109 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
+      {/* Seção de Autoridade - Por que a AMG? */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-medium text-sm mb-4">
+              <Building2 size={16} />
+              DNA Industrial
+            </span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+              Por que a AMG?
+            </h2>
+            <p className="text-slate-600 max-w-2xl mx-auto">
+              O diferencial de quem entende a operação industrial de verdade
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {authorityPoints.map((point, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.15 }}
+                className="bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-brand-primary/30 transition-all text-center"
+              >
+                <div className="w-16 h-16 rounded-2xl bg-brand-primary/10 flex items-center justify-center mx-auto mb-6">
+                  <point.icon size={32} className="text-brand-primary" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">
+                  {point.title}
+                </h3>
+                <p className="text-slate-600 text-sm">{point.description}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Diferencial Rastreabilidade */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16 bg-slate-900 rounded-3xl p-8 md:p-12"
+          >
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                  Rastreabilidade Técnica Completa
+                </h3>
+                <p className="text-slate-400 mb-6">
+                  Ao final de cada projeto, você recebe um{" "}
+                  <strong className="text-brand-primary">Dossiê Técnico</strong>{" "}
+                  completo que inclui relatórios fotográficos detalhados,
+                  memoriais descritivos, laudos de conformidade e ART emitida.
+                  Para o Gestor de EHS, isso é ouro em auditorias.
+                </p>
+                <ul className="space-y-2 text-slate-400 text-sm">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-brand-primary" />
+                    Relatório fotográfico antes/durante/depois
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-brand-primary" />
+                    Memorial descritivo técnico
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-brand-primary" />
+                    ART e laudos de conformidade
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-brand-primary" />
+                    Documentação de ativos para gestão patrimonial
+                  </li>
+                </ul>
+              </div>
+              <div className="bg-slate-800 rounded-2xl p-6">
+                <div className="aspect-video bg-slate-700 rounded-xl flex items-center justify-center">
+                  <div className="text-center">
+                    <FileCheck
+                      size={64}
+                      className="text-brand-primary mx-auto mb-4"
+                    />
+                    <p className="text-white font-semibold">
+                      Dossiê Técnico AMG
+                    </p>
+                    <p className="text-slate-400 text-sm">
+                      Documentação completa entregue
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
-      <section className="py-24 bg-[var(--slate-900)] relative">
+      <section className="py-24 bg-slate-900 relative">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(240,196,45,0.05),transparent_50%)]" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -838,7 +1538,7 @@ export default function InfraestruturaIndustrialPage() {
 
       {/* CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]" />
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
           <motion.div
@@ -847,28 +1547,29 @@ export default function InfraestruturaIndustrialPage() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--slate-900)] mb-4">
-              Otimize sua unidade fabril agora
+              Proteja seu patrimônio e impulsione sua operação
             </h2>
             <p className="text-[var(--slate-900)]/70 text-lg mb-8 max-w-2xl mx-auto">
-              Avaliação técnica gratuita por tempo limitado. Vagas restantes:{" "}
+              Engenharia de ponta a ponta com responsabilidade técnica integral.
+              Vagas de avaliação gratuita:{" "}
               <strong className="text-[var(--slate-900)]">7</strong>
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
-                href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20meu%20diagnóstico%20gratuito%20urgente"
+                href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20falar%20com%20Engenheiro%20sobre%20Adequação%20Urgente"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center justify-center gap-2 bg-[var(--slate-900)] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl"
               >
-                <Phone size={20} />
-                Quero Meu Diagnóstico Agora
+                <MessageCircle size={20} />
+                FALAR COM ENGENHEIRO: ADEQUAÇÃO URGENTE
               </motion.a>
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6">
-              🎁 Benefício exclusivo: 10% de desconto no contrato para
-              diagnósticos agendados esta semana
+              AMG Soluções em Engenharia | Infraestrutura e Facilities
+              Industrial | Santa Catarina
             </p>
           </motion.div>
         </div>
