@@ -15,7 +15,6 @@ export default function PageCard({
   page: SitePage;
   index: number;
 }) {
-  const isLanding = page.category === "landing";
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.2);
 
@@ -84,41 +83,19 @@ export default function PageCard({
             Abrir em nova aba
           </div>
         </div>
-
-        {/* Category badge */}
-        <div
-          className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-sm"
-          style={{
-            backgroundColor: isLanding
-              ? "rgba(240, 196, 45, 0.85)"
-              : "rgba(15, 23, 42, 0.75)",
-            color: isLanding ? "var(--text-primary)" : "var(--text-white)",
-          }}
-        >
-          {isLanding ? "Landing Page" : "Institucional"}
-        </div>
       </div>
 
       {/* Info */}
-      <div className="p-5">
-        <div className="flex items-center justify-between gap-2 mb-1.5">
+      <div className="p-4">
+        <div className="flex items-baseline justify-between gap-3 mb-1">
           <h3 className="font-semibold text-[var(--text-white)]">
             {page.title}
           </h3>
-          <span
-            className="shrink-0 text-[10px] font-semibold uppercase tracking-wider rounded px-2 py-0.5"
-            style={{
-              color: "var(--brand-primary)",
-              backgroundColor: "var(--brand-primary-light)",
-            }}
-          >
-            {page.tag}
-          </span>
+          <code className="shrink-0 text-xs text-[var(--slate-500)]">
+            {page.route}
+          </code>
         </div>
-        <code className="text-xs text-[var(--slate-400)] block mb-2.5">
-          {page.route}
-        </code>
-        <p className="text-sm text-[var(--slate-400)] leading-relaxed line-clamp-2">
+        <p className="text-sm text-[var(--slate-400)] leading-relaxed line-clamp-1">
           {page.description}
         </p>
       </div>

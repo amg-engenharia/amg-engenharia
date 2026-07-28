@@ -3,18 +3,17 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { motion } from "motion/react";
-import {
-  LogOut,
-  Search,
-  Building2,
-  Rocket,
-  LayoutGrid,
-} from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { LogOut, Search } from "lucide-react";
 import AuthGuard from "../components/AuthGuard";
 import { logout } from "../lib/auth";
-import { sitePages } from "./pages-data";
+import { sitePages, type SitePage } from "./pages-data";
 import PageCard from "./PageCard";
+
+const FILTERS: { value: SitePage["category"]; label: string }[] = [
+  { value: "landing", label: "Landing Pages" },
+  { value: "institucional", label: "Institucional" },
+];
 
 export default function PainelPage() {
   return (
@@ -25,21 +24,23 @@ export default function PainelPage() {
 function PainelContent({ userName }: { userName: string }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<SitePage["category"]>("landing");
 
-  const institutionalPages = useMemo(
-    () =>
-      sitePages
-        .filter((p) => p.category === "institucional")
-        .filter((p) => matchesQuery(p.title, p.description, query)),
-    [query]
+  const counts = useMemo(
+    () => ({
+      landing: sitePages.filter((p) => p.category === "landing").length,
+      institucional: sitePages.filter((p) => p.category === "institucional")
+        .length,
+    }),
+    []
   );
 
-  const landingPages = useMemo(
+  const visiblePages = useMemo(
     () =>
       sitePages
-        .filter((p) => p.category === "landing")
+        .filter((p) => p.category === category)
         .filter((p) => matchesQuery(p.title, p.description, query)),
-    [query]
+    [category, query]
   );
 
   function handleLogout() {
@@ -87,166 +88,89 @@ function PainelContent({ userName }: { userName: string }) {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Intro + stats */}
-        <motion.div
+        <motion.h2
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-10"
+          className="text-2xl font-bold text-[var(--text-white)] mb-8"
         >
-          <p
-            className="font-semibold text-sm uppercase tracking-wider mb-2"
-            style={{ color: "var(--brand-primary)" }}
-          >
-            Visão geral do site
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-white)] mb-6 max-w-2xl">
-            Acompanhe todas as páginas institucionais e landing pages em um
-            só lugar
-          </h2>
+          Páginas do site
+        </motion.h2>
 
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl">
-            <StatCard
-              icon={LayoutGrid}
-              value={sitePages.length}
-              label="Páginas"
+        {/* Filter + search */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div className="flex items-center gap-6">
+            {FILTERS.map((f) => {
+              const active = category === f.value;
+              return (
+                <button
+                  key={f.value}
+                  onClick={() => setCategory(f.value)}
+                  className="relative pb-2 text-sm font-medium transition-colors"
+                  style={{
+                    color: active ? "var(--text-white)" : "var(--slate-400)",
+                  }}
+                >
+                  {f.label}
+                  <span className="ml-1.5 text-xs text-[var(--slate-500)]">
+                    {counts[f.value]}
+                  </span>
+                  {active && (
+                    <motion.span
+                      layoutId="filter-underline"
+                      className="absolute left-0 right-0 -bottom-px h-0.5 rounded-full"
+                      style={{ backgroundColor: "var(--brand-primary)" }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <Search
+              size={16}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--slate-400)]"
             />
-            <StatCard
-              icon={Building2}
-              value={sitePages.filter((p) => p.category === "institucional").length}
-              label="Institucionais"
-            />
-            <StatCard
-              icon={Rocket}
-              value={sitePages.filter((p) => p.category === "landing").length}
-              label="Landing pages"
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar página..."
+              className="w-full rounded-lg border bg-transparent pl-9 pr-4 py-2 text-sm text-[var(--text-white)] placeholder:text-[var(--slate-500)] outline-none focus:border-[var(--brand-primary)] transition-colors"
+              style={{ borderColor: "var(--slate-600)" }}
             />
           </div>
-        </motion.div>
-
-        {/* Search */}
-        <div className="relative max-w-md mb-12">
-          <Search
-            size={18}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--slate-400)]"
-          />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar página por nome..."
-            className="w-full rounded-lg border bg-transparent pl-10 pr-4 py-2.5 text-sm text-[var(--text-white)] placeholder:text-[var(--slate-500)] outline-none focus:border-[var(--brand-primary)] transition-colors"
-            style={{ borderColor: "var(--slate-600)" }}
-          />
         </div>
 
-        {/* Institutional */}
-        <Section
-          icon={Building2}
-          title="Páginas Institucionais"
-          description="Site principal da AMG — navegação padrão via menu."
-          count={institutionalPages.length}
-        >
-          {institutionalPages.map((page, i) => (
-            <PageCard key={page.route} page={page} index={i} />
-          ))}
-        </Section>
+        <div
+          className="h-px mb-8"
+          style={{ backgroundColor: "var(--slate-600)", opacity: 0.4 }}
+        />
 
-        {/* Landing pages */}
-        <Section
-          icon={Rocket}
-          title="Landing Pages"
-          description="Páginas de captação e campanhas, independentes do menu principal."
-          count={landingPages.length}
-          accent
-        >
-          {landingPages.map((page, i) => (
-            <PageCard key={page.route} page={page} index={i} />
-          ))}
-        </Section>
-
-        {institutionalPages.length === 0 && landingPages.length === 0 && (
-          <p className="text-center text-[var(--slate-400)] py-16">
-            Nenhuma página encontrada para “{query}”.
-          </p>
-        )}
+        <AnimatePresence mode="wait">
+          {visiblePages.length > 0 ? (
+            <motion.div
+              key={category}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            >
+              {visiblePages.map((page, i) => (
+                <PageCard key={page.route} page={page} index={i} />
+              ))}
+            </motion.div>
+          ) : (
+            <p className="text-center text-[var(--slate-400)] py-16">
+              Nenhuma página encontrada para “{query}”.
+            </p>
+          )}
+        </AnimatePresence>
       </main>
     </div>
-  );
-}
-
-function StatCard({
-  icon: Icon,
-  value,
-  label,
-}: {
-  icon: typeof LayoutGrid;
-  value: number;
-  label: string;
-}) {
-  return (
-    <div
-      className="rounded-xl border p-4"
-      style={{ borderColor: "var(--slate-600)" }}
-    >
-      <Icon size={18} style={{ color: "var(--brand-primary)" }} />
-      <div className="text-2xl font-bold text-[var(--text-white)] mt-2">
-        {value}
-      </div>
-      <div className="text-xs text-[var(--slate-400)]">{label}</div>
-    </div>
-  );
-}
-
-function Section({
-  icon: Icon,
-  title,
-  description,
-  count,
-  accent,
-  children,
-}: {
-  icon: typeof LayoutGrid;
-  title: string;
-  description: string;
-  count: number;
-  accent?: boolean;
-  children: React.ReactNode;
-}) {
-  if (count === 0) return null;
-
-  return (
-    <section className="mb-14">
-      <div className="flex items-center gap-3 mb-1.5">
-        <div
-          className="w-9 h-9 rounded-lg flex items-center justify-center"
-          style={{
-            backgroundColor: accent
-              ? "var(--brand-primary-light)"
-              : "rgba(148, 163, 184, 0.1)",
-          }}
-        >
-          <Icon
-            size={18}
-            style={{
-              color: accent ? "var(--brand-primary)" : "var(--slate-400)",
-            }}
-          />
-        </div>
-        <h3 className="text-lg font-bold text-[var(--text-white)]">
-          {title}
-        </h3>
-        <span className="text-xs font-medium text-[var(--slate-500)]">
-          {count}
-        </span>
-      </div>
-      <p className="text-sm text-[var(--slate-400)] mb-5 ml-12">
-        {description}
-      </p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {children}
-      </div>
-    </section>
   );
 }
 
