@@ -55,4 +55,11 @@ export const sitePages: SitePage[] = [
       "Landing page de captação focada em construção de galpões industriais, centros logísticos e empreendimentos Turn Key.",
     category: "landing",
   },
+  {
+    title: "Laudos e Ensaios",
+    route: "/laudos-e-ensaios",
+    description:
+      "Landing page de captação focada em ensaios técnicos, laudos, inspeções e comissionamento de sistemas preventivos contra incêndio.",
+    category: "landing",
+  },
 ];
