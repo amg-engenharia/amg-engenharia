@@ -69,4 +69,11 @@ export const sitePages: SitePage[] = [
       "Landing page de captação focada em projeto, execução e regularização do Sistema Preventivo Contra Incêndio junto ao Corpo de Bombeiros Militar.",
     category: "landing",
   },
+  {
+    title: "Qualificação Térmica",
+    route: "/qualificacao-termica",
+    description:
+      "Landing page de captação focada em estudos de Qualificação Térmica para ambientes climatizados, refrigerados e congelados.",
+    category: "landing",
+  },
 ];
