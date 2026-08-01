@@ -31,7 +31,7 @@ import {
   Layers,
   ClipboardCheck,
 } from "lucide-react";
-import Footer from "../components/Footer";
+import Footer from "../../components/Footer";
 
 // Números animados
 function AnimatedNumber({

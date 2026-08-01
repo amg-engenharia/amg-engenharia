@@ -48,4 +48,11 @@ export const sitePages: SitePage[] = [
       "Landing page de captação focada em reformas, ampliações e adequações normativas para plantas industriais.",
     category: "landing",
   },
+  {
+    title: "Construção e Ampliação",
+    route: "/construcao-e-ampliacao",
+    description:
+      "Landing page de captação focada em construção de galpões industriais, centros logísticos e empreendimentos Turn Key.",
+    category: "landing",
+  },
 ];
