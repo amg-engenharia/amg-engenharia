@@ -62,4 +62,11 @@ export const sitePages: SitePage[] = [
       "Landing page de captação focada em ensaios técnicos, laudos, inspeções e comissionamento de sistemas preventivos contra incêndio.",
     category: "landing",
   },
+  {
+    title: "PPCI",
+    route: "/ppci",
+    description:
+      "Landing page de captação focada em projeto, execução e regularização do Sistema Preventivo Contra Incêndio junto ao Corpo de Bombeiros Militar.",
+    category: "landing",
+  },
 ];
