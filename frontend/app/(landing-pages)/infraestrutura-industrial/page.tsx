@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
 import { useState, useEffect } from "react";
 import {
   motion,
@@ -624,8 +625,9 @@ export default function InfraestruturaIndustrialPage() {
       </section>
 
       {/* Stats Bar */}
-      <section className="py-12 bg-[var(--slate-900)] border-y border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-12 bg-[var(--slate-900)] border-y border-white/10">
+        <SectionBg src="armazem-equipe.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { value: 150, suffix: "+", label: "Projetos Entregues" },
@@ -651,8 +653,9 @@ export default function InfraestruturaIndustrialPage() {
       </section>
 
       {/* Seção de Dores - O Caos vs. A Tranquilidade */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="valvulas.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -796,8 +799,9 @@ export default function InfraestruturaIndustrialPage() {
       </section>
 
       {/* Ecossistema de Serviços - Os 4 Pilares */}
-      <section className="py-24 bg-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-800">
+        <SectionBg src="fabrica-interior.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -812,6 +816,16 @@ export default function InfraestruturaIndustrialPage() {
               Soluções completas para seu ativo industrial
             </h2>
           </motion.div>
+
+          <PhotoMosaic
+            className="mb-12"
+            items={[
+              {src: "reforco-pilar.jpg", alt: "Reforço estrutural de pilar em galpão industrial", label: "Adaptação e evolução"},
+              {src: "medicao-tecnica.jpg", alt: "Técnico fazendo medição em equipamento industrial", label: "Manutenção e recuperação"},
+              {src: "trabalho-altura.jpg", alt: "Trabalhador com cinto e capacete em trabalho em altura", label: "Segurança e utilidades"},
+              {src: "painel-eletrico.jpg", alt: "Painel elétrico industrial organizado", label: "Adequação normativa"}
+            ]}
+          />
 
           <div className="grid md:grid-cols-2 gap-6">
             {/* Pilar 1: Adaptação e Evolução */}
@@ -1248,9 +1262,21 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
+      {/* Faixa de imagem */}
+      <ImageBand
+        src="engenheiros-obra.jpg"
+        alt="Engenheiros orientando equipe em obra industrial"
+        eyebrow="Engenharia com a fábrica funcionando"
+        title="Sua operação não para enquanto a gente trabalha."
+        text="Planejamos cada etapa da obra em torno dos seus turnos, para ampliar, reformar e adequar sem interromper a produção."
+        ctaLabel="Falar com um engenheiro"
+        ctaHref="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20falar%20com%20um%20engenheiro%20sobre%20minha%20planta%20%28ref.%20INFRA%29"
+      />
+
       {/* Transformações - Resultados Estratégicos */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="armazem-equipe.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1295,8 +1321,9 @@ export default function InfraestruturaIndustrialPage() {
       </section>
 
       {/* Seção de Autoridade - Por que a AMG? */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="galpao-vazio.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1396,7 +1423,8 @@ export default function InfraestruturaIndustrialPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-24 bg-slate-900 relative">
+      <section className="overflow-hidden py-24 bg-slate-900 relative">
+        <SectionBg src="tubulacao-pb.jpg" tone="dark" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(240,196,45,0.05),transparent_50%)]" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -1463,6 +1491,7 @@ export default function InfraestruturaIndustrialPage() {
 
       {/* CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
+        <SectionBg src="solda.jpg" tone="brand" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">

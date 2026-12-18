@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -448,8 +449,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 2. O maior erro */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="tubulacao-pb.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -522,8 +524,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 3. Método AMG 360° */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="valvulas.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -814,6 +817,17 @@ export default function LaudosEEnsaiosPage() {
         </div>
       </section>
 
+      {/* Faixa de imagem */}
+      <ImageBand
+        src="hidrante-agua.jpg"
+        alt="Hidrante sendo testado com água"
+        eyebrow="Ensaios em campo"
+        title="Só o teste prova que o sistema funciona."
+        text="Medimos pressão, vazão e desempenho real dos sistemas, com laudo técnico e ART."
+        ctaLabel="Agendar ensaio técnico"
+        ctaHref={waLink("Quero agendar um ensaio técnico")}
+      />
+
       {/* 5. Quais sistemas avaliamos */}
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -828,6 +842,16 @@ export default function LaudosEEnsaiosPage() {
               Quais sistemas avaliamos
             </h2>
           </motion.div>
+
+          <PhotoMosaic
+            className="mb-12"
+            items={[
+              {src: "hidrante-valvulas.jpg", alt: "Válvulas de hidrante", label: "Hidrantes e sprinklers"},
+              {src: "acionador-alarme.jpg", alt: "Acionador manual de alarme de incêndio", label: "Alarme e detecção"},
+              {src: "extintor.jpg", alt: "Extintor de incêndio na parede", label: "Extintores e sinalização"},
+              {src: "mangueiras.jpg", alt: "Mangueiras de incêndio organizadas", label: "Mangueiras e casa de bombas"}
+            ]}
+          />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {systemsEvaluated.map((item, index) => {
@@ -874,8 +898,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 6. Muito além dos ensaios */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="tubulacao-industrial.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -921,8 +946,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 7. O Diferencial AMG */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="medicao-tecnica.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -960,8 +986,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 8. Metodologia */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="planta-azul.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1155,8 +1182,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 11. Processo de Atendimento */}
-      <section className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="tubulacao-industrial.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1192,7 +1220,8 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 12. FAQ */}
-      <section className="py-24 bg-slate-900 relative">
+      <section className="overflow-hidden py-24 bg-slate-900 relative">
+        <SectionBg src="extintores.jpg" tone="dark" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(240,196,45,0.05),transparent_50%)]" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -1275,6 +1304,7 @@ export default function LaudosEEnsaiosPage() {
 
       {/* 13. CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
+        <SectionBg src="hidrante-valvulas.jpg" tone="brand" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
