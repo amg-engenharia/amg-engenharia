@@ -15,7 +15,6 @@ import {
   TrendingUp,
   Clock,
   Shield,
-  Users,
   Phone,
   Calendar,
   Sparkles,
@@ -99,7 +98,7 @@ function StickyCTA() {
               </div>
             </div>
             <motion.a
-              href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20meu%20diagnóstico%20gratuito"
+              href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20meu%20diagnóstico%20gratuito%20(ref.%20INFRA)"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
@@ -161,7 +160,7 @@ function ExitPopup({ onClose }: { onClose: () => void }) {
             no primeiro projeto
           </p>
           <motion.a
-            href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20receber%20meu%20diagnóstico%20gratuito%20e%20desconto"
+            href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20receber%20meu%20diagnóstico%20gratuito%20e%20desconto%20(ref.%20INFRA)"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.02 }}
@@ -244,27 +243,6 @@ const transformations = [
     stat: "Zero",
     label: "Surpresas",
     description: "Planejamento preventivo que elimina imprevistos operacionais",
-  },
-];
-
-const testimonials = [
-  {
-    name: "Carlos Mendes",
-    role: "Diretor Industrial",
-    company: "Metalúrgica Sul",
-    text: "A AMG modernizou nossa unidade fabril completamente. Reduzimos paradas em 70% e expandimos a capacidade produtiva em 30% em apenas 6 meses de parceria.",
-  },
-  {
-    name: "Ana Paula Rocha",
-    role: "Gerente de Operações",
-    company: "Indústria Alimentícia Norte",
-    text: "Excelência técnica e comprometimento com prazos. A análise dimensional da AMG nos permitiu economizar 20% do investimento inicial previsto.",
-  },
-  {
-    name: "Roberto Silva",
-    role: "CEO",
-    company: "Elite Móveis Corporativos",
-    text: "Encontramos na AMG o parceiro estratégico que precisávamos para reestruturar nosso complexo industrial. Conhecimento técnico superior e resultados concretos.",
   },
 ];
 
@@ -493,7 +471,7 @@ export default function InfraestruturaIndustrialPage() {
                   className="flex flex-wrap gap-4"
                 >
                   <motion.a
-                    href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Diagnóstico%20de%20Infraestrutura"
+                    href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Diagnóstico%20de%20Infraestrutura%20(ref.%20INFRA)"
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.02 }}
@@ -608,7 +586,7 @@ export default function InfraestruturaIndustrialPage() {
                         Nossa equipe entrará em contato em até 24 horas.
                       </p>
                       <motion.a
-                        href="https://api.whatsapp.com/send?phone=554799700333"
+                        href="https://api.whatsapp.com/send?phone=554799700333&text=Olá!%20Vim%20pela%20página%20de%20Infraestrutura%20(ref.%20INFRA)"
                         target="_blank"
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.02 }}
@@ -1097,7 +1075,7 @@ export default function InfraestruturaIndustrialPage() {
                   Preservação Patrimonial
                 </p>
                 <motion.a
-                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Care"
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Care%20(ref.%20INFRA)"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
@@ -1175,7 +1153,7 @@ export default function InfraestruturaIndustrialPage() {
                   de Produtividade
                 </p>
                 <motion.a
-                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Evolution"
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Evolution%20(ref.%20INFRA)"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
@@ -1246,7 +1224,7 @@ export default function InfraestruturaIndustrialPage() {
                   Proteção Jurídica (ART)
                 </p>
                 <motion.a
-                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Inspeção%20Técnica%20NR-13%20ou%20NR-35"
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Inspeção%20Técnica%20NR-13%20ou%20NR-35%20(ref.%20INFRA)"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
@@ -1301,68 +1279,6 @@ export default function InfraestruturaIndustrialPage() {
                   {item.label}
                 </h3>
                 <p className="text-slate-600 text-sm">{item.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-24 bg-[var(--bg-white)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--brand-primary)]/10 text-[var(--brand-primary)] font-medium text-sm mb-4">
-              <Users size={16} />
-              Depoimentos
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--text-primary)] mb-4">
-              O que dizem nossos clientes
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15 }}
-                className="bg-[var(--slate-50)] rounded-3xl p-8 relative"
-              >
-                <div className="text-brand-primary text-4xl font-serif absolute top-4 left-6">
-                  &ldquo;
-                </div>
-                <p className="text-[var(--text-primary)] mb-6 pt-6 relative z-10">
-                  {testimonial.text}
-                </p>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[var(--brand-primary)]/20 flex items-center justify-center text-[var(--brand-primary)] font-bold">
-                    {testimonial.name[0]}
-                  </div>
-                  <div>
-                    <div className="font-bold text-[var(--text-primary)]">
-                      {testimonial.name}
-                    </div>
-                    <div className="text-sm text-[var(--text-secondary)]">
-                      {testimonial.role} • {testimonial.company}
-                    </div>
-                  </div>
-                </div>
-                <div className="flex gap-1 mt-4">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Sparkles
-                      key={star}
-                      size={16}
-                      className="text-[var(--brand-primary)]"
-                    />
-                  ))}
-                </div>
               </motion.div>
             ))}
           </div>
@@ -1556,7 +1472,7 @@ export default function InfraestruturaIndustrialPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
-                href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20falar%20com%20Engenheiro%20sobre%20Adequação%20Urgente"
+                href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20falar%20com%20Engenheiro%20sobre%20Adequação%20Urgente%20(ref.%20INFRA)"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.02 }}

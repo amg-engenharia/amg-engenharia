@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Engenharia de Infraestrutura Industrial | AMG Soluções em Engenharia",
+  title: "Engenharia de Infraestrutura Industrial",
   description:
     "Evolua seu espaço industrial sem interromper a produtividade. Soluções completas em reformas, ampliações, adequações normativas (NR-10, NR-13, NR-18, NR-35) e facilities. Especialistas em galpões, indústrias e logística. Atendimento B2B - não residencial.",
   keywords: [
@@ -38,19 +38,19 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://amgsolucoes.com.br/infraestrutura-industrial",
+    canonical: "https://www.amgengenharia.eng.br/infraestrutura-industrial",
   },
   openGraph: {
     title: "Engenharia de Infraestrutura Industrial | AMG Soluções",
     description:
       "Evolua seu espaço sem interromper a produtividade. Reformas, ampliações e adequações normativas para indústrias, armazéns e logística.",
-    url: "https://amgsolucoes.com.br/infraestrutura-industrial",
+    url: "https://www.amgengenharia.eng.br/infraestrutura-industrial",
     siteName: "AMG Soluções em Engenharia",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "https://amgsolucoes.com.br/og-image-infraestrutura.jpg",
+        url: "https://www.amgengenharia.eng.br/og-image-infraestrutura.jpg",
         width: 1200,
         height: 630,
         alt: "AMG Soluções em Engenharia - Infraestrutura Industrial",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     title: "Engenharia de Infraestrutura Industrial | AMG Soluções",
     description:
       "Evolua seu espaço industrial sem parar sua produção. Especialistas em adequações normativas e facilities.",
-    images: ["https://amgsolucoes.com.br/og-image-infraestrutura.jpg"],
+    images: ["https://www.amgengenharia.eng.br/og-image-infraestrutura.jpg"],
   },
   verification: {
     google: "seu-codigo-verificacao-google",
@@ -90,13 +90,12 @@ export default function InfraestruturaLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            "@id": "https://amgsolucoes.com.br/infraestrutura-industrial",
+            "@id": "https://www.amgengenharia.eng.br/infraestrutura-industrial",
             name: "AMG Soluções em Engenharia - Infraestrutura Industrial",
             description:
               "Engenharia de infraestrutura industrial: reformas, ampliações, adequações normativas e facilities. Especialistas em continuidade operacional.",
-            url: "https://amgsolucoes.com.br/infraestrutura-industrial",
+            url: "https://www.amgengenharia.eng.br/infraestrutura-industrial",
             telephone: "+554799700333",
-            email: "contato@amgsolucoes.com.br",
             address: {
               "@type": "PostalAddress",
               addressCountry: "BR",
@@ -108,8 +107,8 @@ export default function InfraestruturaLayout({
               latitude: "-26.3044",
               longitude: "-48.8487",
             },
-            image: "https://amgsolucoes.com.br/logo-amg.png",
-            logo: "https://amgsolucoes.com.br/logo-amg.png",
+            image: "https://www.amgengenharia.eng.br/logo-amg.svg",
+            logo: "https://www.amgengenharia.eng.br/logo-amg.svg",
             priceRange: "$$$",
             openingHoursSpecification: [
               {
@@ -171,27 +170,6 @@ export default function InfraestruturaLayout({
                 },
               ],
             },
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "4.9",
-              reviewCount: "150",
-              bestRating: "5",
-            },
-            review: [
-              {
-                "@type": "Review",
-                author: {
-                  "@type": "Person",
-                  name: "Carlos Mendes",
-                },
-                reviewRating: {
-                  "@type": "Rating",
-                  ratingValue: "5",
-                },
-                reviewBody:
-                  "A AMG modernizou nossa unidade fabril completamente. Reduzimos paradas em 70% em apenas 6 meses.",
-              },
-            ],
           }),
         }}
       />
@@ -208,7 +186,7 @@ export default function InfraestruturaLayout({
               "@type": "LocalBusiness",
               name: "AMG Soluções em Engenharia",
               telephone: "+554799700333",
-              url: "https://amgsolucoes.com.br",
+              url: "https://www.amgengenharia.eng.br",
             },
             areaServed: {
               "@type": "GeoCircle",
@@ -340,27 +318,27 @@ export default function InfraestruturaLayout({
             "@context": "https://schema.org",
             "@type": "WebPage",
             "@id":
-              "https://amgsolucoes.com.br/infraestrutura-industrial#webpage",
-            url: "https://amgsolucoes.com.br/infraestrutura-industrial",
+              "https://www.amgengenharia.eng.br/infraestrutura-industrial#webpage",
+            url: "https://www.amgengenharia.eng.br/infraestrutura-industrial",
             name: "Engenharia de Infraestrutura Industrial | AMG Soluções",
             isPartOf: {
-              "@id": "https://amgsolucoes.com.br/#website",
+              "@id": "https://www.amgengenharia.eng.br/#website",
             },
             about: {
-              "@id": "https://amgsolucoes.com.br/#organization",
+              "@id": "https://www.amgengenharia.eng.br/#organization",
             },
             description:
               "Evolua seu espaço industrial sem interromper a produtividade. Soluções em reformas, ampliações e adequações normativas.",
             breadcrumb: {
               "@id":
-                "https://amgsolucoes.com.br/infraestrutura-industrial#breadcrumb",
+                "https://www.amgengenharia.eng.br/infraestrutura-industrial#breadcrumb",
             },
             inLanguage: "pt-BR",
             potentialAction: [
               {
                 "@type": "ReadAction",
                 target: [
-                  "https://amgsolucoes.com.br/infraestrutura-industrial",
+                  "https://www.amgengenharia.eng.br/infraestrutura-industrial",
                 ],
               },
             ],
@@ -380,13 +358,13 @@ export default function InfraestruturaLayout({
                 "@type": "ListItem",
                 position: 1,
                 name: "Home",
-                item: "https://amgsolucoes.com.br",
+                item: "https://www.amgengenharia.eng.br",
               },
               {
                 "@type": "ListItem",
                 position: 2,
                 name: "Infraestrutura Industrial",
-                item: "https://amgsolucoes.com.br/infraestrutura-industrial",
+                item: "https://www.amgengenharia.eng.br/infraestrutura-industrial",
               },
             ],
           }),

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://amgsolucoes.com.br";
+  const baseUrl = "https://www.amgengenharia.eng.br";
 
   return [
     {
@@ -53,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/sobre`,
+      url: `${baseUrl}/a-amg`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,

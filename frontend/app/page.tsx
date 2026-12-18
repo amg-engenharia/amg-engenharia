@@ -66,7 +66,7 @@ const quickLinks = [
 
 export default function Home() {
   const whatsappUrl = (text: string) =>
-    `https://api.whatsapp.com/send?phone=554799700333&text=${encodeURIComponent(text)}`;
+    `https://api.whatsapp.com/send?phone=554799700333&text=${encodeURIComponent(`${text} (ref. SITE)`)}`;
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">

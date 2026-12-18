@@ -380,7 +380,7 @@ export default function EspecialidadesPage() {
 
               <div className="space-y-4">
                 <a
-                  href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20solicitar%20uma%20proposta%20para%20meu%20projeto"
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20solicitar%20uma%20proposta%20para%20meu%20projeto%20(ref.%20SITE)"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between bg-slate-800 hover:text-slate-800 font-bold hover:bg-brand-primary text-(--text-white) p-4 rounded-lg transition-all group"
@@ -428,7 +428,7 @@ export default function EspecialidadesPage() {
               as melhores soluções em engenharia industrial.
             </p>
             <motion.a
-              href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20conhecer%20mais%20sobre%20as%20especialidades%20da%20AMG"
+              href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20conhecer%20mais%20sobre%20as%20especialidades%20da%20AMG%20(ref.%20SITE)"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.03, y: -2 }}

@@ -52,7 +52,7 @@ const WHATSAPP_NUMBER = "554799700333";
 
 function waLink(text: string) {
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
-    text
+    `${text} (ref. PPCI)`
   )}`;
 }
 

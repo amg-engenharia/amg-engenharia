@@ -533,7 +533,7 @@ export default function AAMGPage() {
             a alcançar novos patamares de eficiência e resultados.
           </p>
           <a
-            href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20conhecer%20mais%20sobre%20a%20AMG"
+            href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20conhecer%20mais%20sobre%20a%20AMG%20(ref.%20SITE)"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-lg transition-all hover:-translate-y-0.5"
