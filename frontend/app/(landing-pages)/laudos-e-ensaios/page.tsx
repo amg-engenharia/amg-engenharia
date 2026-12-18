@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -319,7 +320,15 @@ export default function LaudosEEnsaiosPage() {
       {/* 1. Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[var(--slate-900)]">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)] via-[var(--slate-800)] to-[var(--slate-900)]" />
+          <Image
+            src="/images/lp/laudos-hero.jpg"
+            alt="Tubulações e válvulas de sistema hidráulico industrial"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)]/90 via-[var(--slate-900)]/70 to-[var(--slate-900)]/85" />
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -1037,6 +1046,46 @@ export default function LaudosEEnsaiosPage() {
                 {segment}
               </motion.span>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AMG em campo - fotos reais */}
+      <section className="py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+              Ensaios feitos em campo
+            </h2>
+            <p className="text-slate-600 max-w-2xl mx-auto mt-4 text-lg">
+              Registros reais de ensaios executados pela equipe AMG.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8">
+            <figure className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-lg">
+              <Image
+                src="/images/lp/laudos-teste-pressao.jpg"
+                alt="Ensaio de pressão em rede hidráulica com manômetro"
+                fill
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 to-transparent p-5 text-sm font-medium text-white">
+                Ensaio de pressão na rede de hidrantes
+              </figcaption>
+            </figure>
+            <figure className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-lg">
+              <Image
+                src="/images/lp/laudos-manometro.jpg"
+                alt="Manômetro usado em ensaio de estanqueidade"
+                fill
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 to-transparent p-5 text-sm font-medium text-white">
+                Leitura de manômetro em ensaio de estanqueidade
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -293,7 +294,15 @@ export default function QualificacaoTermicaPage() {
       {/* 1. Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[var(--slate-900)]">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)] via-[var(--slate-800)] to-[var(--slate-900)]" />
+          <Image
+            src="/images/lp/termica-hero.jpg"
+            alt="Câmara fria com circulação de ar entre os paletes"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)]/90 via-[var(--slate-900)]/70 to-[var(--slate-900)]/85" />
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}

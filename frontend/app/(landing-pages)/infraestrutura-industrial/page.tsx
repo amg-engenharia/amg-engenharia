@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import {
   motion,
@@ -358,7 +359,15 @@ export default function InfraestruturaIndustrialPage() {
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[var(--slate-900)]">
         {/* Background animado */}
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)] via-[var(--slate-800)] to-[var(--slate-900)]" />
+          <Image
+            src="/images/lp/infra-hero.jpg"
+            alt="Galpão industrial em obra de ampliação com mezanino metálico"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)]/90 via-[var(--slate-900)]/70 to-[var(--slate-900)]/85" />
           <motion.div
             animate={{
               scale: [1, 1.2, 1],
