@@ -14,12 +14,12 @@ const quickLinks = [
 ];
 
 const services = [
-  { label: "Engenharia Industrial", href: "/especialidades" },
-  { label: "Consultoria em Eficiência", href: "/especialidades" },
-  { label: "Gestão de Projetos", href: "/especialidades" },
-  { label: "Segurança do Trabalho", href: "/especialidades" },
-  { label: "Lean Construction", href: "/especialidades" },
-  { label: "Análise de Viabilidade", href: "/especialidades" },
+  { label: "Construção e ampliação de galpões", href: "/construcao-e-ampliacao" },
+  { label: "Infraestrutura industrial", href: "/infraestrutura-industrial" },
+  { label: "PPCI e sistema preventivo", href: "/ppci" },
+  { label: "Laudos e ensaios técnicos", href: "/laudos-e-ensaios" },
+  { label: "Qualificação térmica", href: "/qualificacao-termica" },
+  { label: "Projetos e administração de obras", href: "/especialidades" },
 ];
 
 const socialLinks = [
@@ -59,8 +59,8 @@ export default function Footer() {
               />
             </Link>
             <p className="text-[var(--slate-400)] text-sm mb-6 leading-relaxed">
-              Soluções inteligentes em engenharia industrial com foco em
-              eficiência, inovação e resultados mensuráveis.
+              Engenharia civil industrial em Blumenau (SC): galpões,
+              infraestrutura industrial, PPCI, laudos e qualificação térmica.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((social, index) => (

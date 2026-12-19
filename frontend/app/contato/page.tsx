@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { motion } from "motion/react";
 import {
   MapPin,
   Phone,
@@ -10,55 +11,58 @@ import {
   Send,
   CheckCircle2,
   ArrowRight,
-  Globe,
 } from "lucide-react";
 import Menu from "../components/Menu";
 import Footer from "../components/Footer";
 import { submitLead } from "../lib/leads";
+import { ClientLogos } from "../components/lp/ClientLogos";
+import { FloatingWhatsApp } from "../components/lp/Conversion";
+import { InstagramIcon, LinkedinIcon, FacebookIcon } from "../components/SocialIcons";
 
 const contactInfo = [
   {
     icon: MapPin,
     title: "Endereço",
-    content: "Avenida Martin Luther, 111 – Sala 405",
-    subContent: "Blumenau – Santa Catarina",
+    content: "Av. Martin Luther, 111, sala 405",
+    subContent: "Victor Konder, Blumenau (SC), CEP 89030-012",
+    href: "https://www.google.com/maps/search/?api=1&query=Av.+Martin+Luther,+111,+Blumenau,+SC",
   },
   {
     icon: Phone,
-    title: "Telefone",
-    content: "(47) 9 9970-0333",
-    subContent: "WhatsApp disponível",
+    title: "Telefone e WhatsApp",
+    content: "(47) 99970-0333",
+    subContent: "Fale direto com um engenheiro",
     href: "tel:+554799700333",
   },
   {
     icon: Mail,
     title: "E-mail",
     content: "amg@amgengenharia.eng.br",
-    subContent: "Respondemos em até 24h",
+    subContent: "Retorno em até 1 dia útil",
     href: "mailto:amg@amgengenharia.eng.br",
   },
   {
     icon: Clock,
     title: "Horário",
-    content: "Segunda a Sexta",
-    subContent: "08:00 às 18:00",
+    content: "Segunda a sexta",
+    subContent: "Das 8h às 18h",
   },
 ];
 
 const contactButtons = [
   {
-    label: "Orçamento",
-    text: "Gostaria de solicitar um orçamento.",
+    label: "Orçamento de obra ou projeto",
+    text: "Olá! Vim pelo site e gostaria de um orçamento de obra ou projeto.",
     color: "var(--brand-primary)",
   },
   {
-    label: "Engenharia",
-    text: "Gostaria de solicitar apoio à equipe de Engenharia da AMG.",
+    label: "PPCI, laudos e vistorias",
+    text: "Olá! Vim pelo site e preciso de ajuda com PPCI, laudo ou vistoria dos bombeiros.",
     color: "var(--slate-800)",
   },
   {
-    label: "Suporte Técnico",
-    text: "Gostaria de solicitar suporte técnico à AMG",
+    label: "Qualificação térmica",
+    text: "Olá! Vim pelo site e gostaria de um orçamento de qualificação térmica.",
     color: "var(--slate-800)",
   },
 ];
@@ -78,8 +82,12 @@ export default function ContatoPage() {
 
   const subjectLabels: Record<string, string> = {
     orcamento: "Solicitar Orçamento",
-    engenharia: "Apoio Engenharia",
-    suporte: "Suporte Técnico",
+    construcao: "Construção ou ampliação de galpão",
+    infra: "Infraestrutura industrial",
+    ppci: "PPCI / sistema preventivo",
+    laudos: "Laudos e ensaios técnicos",
+    termica: "Qualificação térmica",
+    projetos: "Projetos e aprovações",
     parceria: "Proposta de Parceria",
     outro: "Outro",
   };
@@ -112,15 +120,15 @@ export default function ContatoPage() {
 
       {/* Hero Section */}
       <section className="relative bg-[var(--slate-900)] text-[var(--text-white)] overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at 60% 40%, rgba(240, 196, 45, 0.15) 0%, transparent 50%)",
-            }}
-          />
-        </div>
+        <Image
+          src="/images/lp/bg/armazem-equipe.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-slate-950/80" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative">
           <div className="text-center max-w-3xl mx-auto">
             <motion.div
@@ -157,10 +165,10 @@ export default function ContatoPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg lg:text-xl text-[var(--slate-400)] max-w-2xl mx-auto"
+              className="text-lg lg:text-xl text-white/80 max-w-2xl mx-auto"
             >
-              Estamos prontos para atender suas necessidades. Escolha o canal
-              mais adequado e fale diretamente com nossa equipe especializada.
+              Conte o que a sua empresa precisa. Um engenheiro da AMG retorna em
+              até 1 dia útil, pelo canal que você preferir.
             </motion.p>
           </div>
         </div>
@@ -194,7 +202,9 @@ export default function ContatoPage() {
                 {info.href ? (
                   <a
                     href={info.href}
-                    className="text-[var(--brand-primary)] hover:underline block"
+                    target={info.href.startsWith("http") ? "_blank" : undefined}
+                    rel={info.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="text-slate-900 font-medium hover:text-amber-600 hover:underline block"
                   >
                     {info.content}
                   </a>
@@ -412,10 +422,14 @@ export default function ContatoPage() {
                       }
                     >
                       <option value="">Selecione um assunto</option>
-                      <option value="orcamento">Solicitar Orçamento</option>
-                      <option value="engenharia">Apoio Engenharia</option>
-                      <option value="suporte">Suporte Técnico</option>
-                      <option value="parceria">Proposta de Parceria</option>
+                      <option value="construcao">Construção ou ampliação de galpão</option>
+                      <option value="infra">Infraestrutura industrial (reformas e adequações)</option>
+                      <option value="ppci">PPCI / sistema preventivo contra incêndio</option>
+                      <option value="laudos">Laudos e ensaios técnicos</option>
+                      <option value="termica">Qualificação térmica</option>
+                      <option value="projetos">Projetos e aprovações</option>
+                      <option value="orcamento">Outro orçamento</option>
+                      <option value="parceria">Proposta de parceria</option>
                       <option value="outro">Outro</option>
                     </select>
                   </motion.div>
@@ -482,7 +496,8 @@ export default function ContatoPage() {
                 style={{ backgroundColor: "var(--slate-200)" }}
               >
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.5!2d-49.09!3d-26.92!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94df1f1f1f1f1f1f%3A0x1f1f1f1f1f1f1f1f!2sAv.%20Martin%20Luther%2C%20111%20-%20Blumenau%2C%20SC!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+                  src="https://www.google.com/maps?q=Av.+Martin+Luther,+111,+Victor+Konder,+Blumenau,+SC,+89030-012&output=embed"
+                  title="Mapa: AMG Soluções em Engenharia, Av. Martin Luther, 111, Blumenau (SC)"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -501,22 +516,34 @@ export default function ContatoPage() {
                 </h3>
                 <div className="flex gap-4">
                   <a
+                    href="https://www.instagram.com/amgsolucoesemengenharia/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram da AMG"
+                    className="w-12 h-12 rounded-lg flex items-center justify-center transition-colors"
+                    style={{ backgroundColor: "var(--slate-800)" }}
+                  >
+                    <InstagramIcon size={22} className="text-[var(--text-white)]" />
+                  </a>
+                  <a
+                    aria-label="LinkedIn da AMG"
                     href="https://www.linkedin.com/company/amg-solu%C3%A7%C3%B5es-em-engenharia/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 rounded-lg flex items-center justify-center transition-colors"
                     style={{ backgroundColor: "var(--slate-800)" }}
                   >
-                    <Globe size={24} className="text-[var(--text-white)]" />
+                    <LinkedinIcon size={22} className="text-[var(--text-white)]" />
                   </a>
                   <a
+                    aria-label="Facebook da AMG"
                     href="https://www.facebook.com/profile.php?id=100078754160251"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 rounded-lg flex items-center justify-center transition-colors"
                     style={{ backgroundColor: "var(--slate-800)" }}
                   >
-                    <Globe size={24} className="text-[var(--text-white)]" />
+                    <FacebookIcon size={22} className="text-[var(--text-white)]" />
                   </a>
                 </div>
                 <p className="text-[var(--slate-400)] mt-4 text-sm">
@@ -527,7 +554,9 @@ export default function ContatoPage() {
           </div>
         </div>
       </section>
+      <ClientLogos />
       <Footer />
+      <FloatingWhatsApp href={whatsappUrl("Olá! Vim pela página de Contato do site.")} />
     </div>
   );
 }

@@ -15,11 +15,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AMG Soluções em Engenharia | Excelência Industrial",
+    default: "AMG Soluções em Engenharia | Galpões, infraestrutura industrial e PPCI em SC",
     template: "%s | AMG Soluções em Engenharia",
   },
   description:
-    "AMG Soluções em Engenharia - Excelência em construção civil industrial, infraestrutura e facilities. Transformamos desafios em conquistas com inovação, qualidade e segurança.",
+    "Engenharia civil industrial em Blumenau (SC): construção e ampliação de galpões, infraestrutura industrial, PPCI, laudos e ensaios técnicos e qualificação térmica. Mais de 150 empresas atendidas.",
   keywords: [
     "AMG Engenharia",
     "construção civil industrial",
