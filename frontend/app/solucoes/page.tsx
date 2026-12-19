@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 /** Resultados médios da Estruturação Projetada, conforme o catálogo da AMG. */
 const RESULTS = [
-  { value: "22,3%", label: "de economia na construção", text: "Com análise dimensional e melhor aproveitamento do espaço." },
-  { value: "6,9%", label: "de eficiência operacional", text: "Com a reorganização do fluxo produtivo." },
+  { value: "22,3%", label: "de economia no custo da obra", text: "Com análise dimensional e melhor aproveitamento do espaço." },
+  { value: "6,9%", label: "de eficiência operacional", text: "Média com a reorganização do fluxo produtivo." },
   { value: "3 a 4%", label: "de crescimento de mercado ao ano", text: "Com a estrutura pronta para a demanda dos próximos anos." },
 ];
 
@@ -165,6 +165,10 @@ export default function SolucoesPage() {
               </div>
             ))}
           </div>
+          <p className="mt-8 text-center text-sm text-white/60 max-w-3xl mx-auto">
+            Valores médios dos projetos de Estruturação Projetada. Em modernizações completas de unidades fabris, os
+            resultados chegaram a 40% de redução dos custos operacionais e 35% de ganho de produtividade.
+          </p>
         </div>
       </section>
 
