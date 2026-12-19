@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
 import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
@@ -1193,6 +1194,15 @@ export default function PpciPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="PPCI"
+        assunto="PPCI"
+        title="Regularize o PPCI da sua empresa com quem resolve tudo."
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para avaliar a sua edificação."
+        bullets={["Do levantamento à aprovação no Corpo de Bombeiros", "Projeto, execução, testes e vistoria", "Proposta com escopo, prazo e preço por escrito"]}
+      />
 
       {/* 12. CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">

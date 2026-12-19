@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
+import { submitLead } from "@/app/lib/leads";
 import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import {
@@ -319,6 +321,7 @@ export default function InfraestruturaIndustrialPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
@@ -342,10 +345,20 @@ export default function InfraestruturaIndustrialPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simular envio
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const ok = await submitLead({
+      nome: formData.name,
+      email: formData.email,
+      telefone: formData.phone,
+      empresa: formData.company,
+      assunto: "Diagnóstico de infraestrutura (formulário do topo)",
+      ref: "INFRA",
+    });
     setIsSubmitting(false);
-    setShowSuccess(true);
+    if (ok) {
+      setShowSuccess(true);
+    } else {
+      setSubmitError(true);
+    }
   };
 
   return (
@@ -585,6 +598,12 @@ export default function InfraestruturaIndustrialPage() {
                           )}
                         </motion.button>
                       </form>
+                      {submitError && (
+                        <p className="text-red-300 text-sm text-center mt-4">
+                          Não conseguimos enviar agora. Fale com a gente pelo
+                          WhatsApp no botão verde.
+                        </p>
+                      )}
                       <p className="text-white/40 text-xs text-center mt-4">
                         🔒 Seus dados estão seguros. Sem spam.
                       </p>
@@ -598,7 +617,7 @@ export default function InfraestruturaIndustrialPage() {
                         Solicitação Enviada!
                       </h3>
                       <p className="text-white/70 mb-6">
-                        Nossa equipe entrará em contato em até 24 horas.
+                        Um engenheiro da AMG vai falar com você em até 1 dia útil.
                       </p>
                       <motion.a
                         href="https://api.whatsapp.com/send?phone=554799700333&text=Olá!%20Vim%20pela%20página%20de%20Infraestrutura%20(ref.%20INFRA)"
@@ -1507,6 +1526,15 @@ export default function InfraestruturaIndustrialPage() {
           </div>
         </div>
       </section>
+
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="INFRA"
+        assunto="Infraestrutura industrial"
+        title="Conte o desafio da sua planta e receba o diagnóstico gratuito."
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para entender a sua operação."
+        bullets={["Diagnóstico técnico gratuito da sua planta", "Planejamento sem parar a produção", "ART e documentação completa"]}
+      />
 
       {/* CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">

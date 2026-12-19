@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
 import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
@@ -1142,6 +1143,15 @@ export default function QualificacaoTermicaPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="TERMICA"
+        assunto="Qualificação térmica"
+        title="Chegue na próxima auditoria com o estudo térmico em dia."
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para planejar o estudo."
+        bullets={["Sensores calibrados RBC/Inmetro", "Relatório técnico pronto para auditoria", "Suporte depois da entrega"]}
+      />
 
       {/* 12. CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">

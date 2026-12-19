@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
 import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
@@ -1320,6 +1321,15 @@ export default function LaudosEEnsaiosPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="LAUDOS"
+        assunto="Laudos e ensaios"
+        title="Descubra se os seus sistemas preventivos funcionam de verdade."
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para planejar os ensaios."
+        bullets={["Ensaios em campo com laudo e ART", "Plano de correções, não só um documento", "Acompanhamento até a regularização"]}
+      />
 
       {/* 13. CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
