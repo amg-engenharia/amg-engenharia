@@ -14,7 +14,7 @@ const CLIENTES = [
   { file: "roberti.png", name: "Roberti Estruturas Metálicas e Pré-moldados", w: 215, h: 200 },
   { file: "rossetto-martins.png", name: "Rossetto Martins Empreendimentos", w: 129, h: 200 },
   { file: "casa-sao-simeao.png", name: "Casa São Simeão", w: 208, h: 200 },
-  { file: "passeto.png", name: "Passeto", w: 207, h: 200 },
+  { file: "passeto.png", name: "Passeto Transportes", w: 207, h: 200 },
 ];
 
 function Logo({ file, name, w, h, hidden }: (typeof CLIENTES)[number] & { hidden?: boolean }) {
