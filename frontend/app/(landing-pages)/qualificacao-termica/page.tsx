@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -290,6 +291,7 @@ export default function QualificacaoTermicaPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de Qualificação Térmica e quero falar com um engenheiro", "TERMICA")} />
       <StickyCTA />
 
       {/* 1. Hero */}
@@ -372,7 +374,7 @@ export default function QualificacaoTermicaPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex justify-center mb-12"
+              className="flex flex-col items-center gap-4 mb-12"
             >
               <motion.a
                 href={waLink("Quero solicitar um Diagnóstico Técnico de Qualificação Térmica")}
@@ -385,6 +387,7 @@ export default function QualificacaoTermicaPage() {
                 <ArrowRight size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+              <CtaReassurance />
             </motion.div>
 
             <motion.div
@@ -420,6 +423,8 @@ export default function QualificacaoTermicaPage() {
           <ChevronDown size={32} />
         </motion.div>
       </section>
+
+      <TrustBar />
 
       {/* 2. Seção de Empatia Técnica */}
       <section className="overflow-hidden relative py-24 bg-slate-50">
@@ -464,6 +469,18 @@ export default function QualificacaoTermicaPage() {
           </div>
         </div>
       </section>
+
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="TERMICA"
+        title="Qual qualificação térmica você precisa?"
+        subtitle="Responda 2 perguntas e um engenheiro da AMG já recebe o seu contexto pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de Qualificação Térmica."
+        questions={[
+            { label: "Ambiente", options: ["Câmara fria (2 a 8 °C)", "Congelados (abaixo de 0 °C)", "Armazém climatizado (15 a 25 °C)", "Veículo refrigerado"] },
+            { label: "Motivo", options: ["Auditoria ANVISA ou cliente", "Estudo vencido ou antigo", "Novo ambiente ou reforma", "Certificação ISO ou BPA"] }
+        ]}
+      />
 
       {/* 3. Muito além da medição de temperatura */}
       <section className="overflow-hidden relative py-24 bg-slate-900">
@@ -1041,6 +1058,8 @@ export default function QualificacaoTermicaPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero solicitar uma qualificação térmica", "TERMICA")} ctaLabel="Solicitar qualificação térmica" />
+
       {/* 11. FAQ */}
       <section className="overflow-hidden py-24 bg-slate-900 relative">
         <SectionBg src="corredor-frio.jpg" tone="dark" />
@@ -1157,6 +1176,9 @@ export default function QualificacaoTermicaPage() {
                 <MessageCircle size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6 flex items-center justify-center gap-2">
               <MapPin size={14} />

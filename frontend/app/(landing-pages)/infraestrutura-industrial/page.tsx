@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import {
   motion,
@@ -96,7 +97,7 @@ function StickyCTA() {
             <div className="flex items-center gap-4">
               <div className="hidden sm:flex items-center gap-2 text-white/80 text-sm">
                 <Sparkles size={16} className="text-[var(--brand-primary)]" />
-                <span>Oferta limitada: Diagnóstico gratuito</span>
+                <span>Diagnóstico técnico gratuito da sua planta</span>
               </div>
             </div>
             <motion.a
@@ -349,6 +350,7 @@ export default function InfraestruturaIndustrialPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de Infraestrutura e quero falar com um engenheiro", "INFRA")} />
       <StickyCTA />
 
       {/* Exit Popup */}
@@ -403,7 +405,7 @@ export default function InfraestruturaIndustrialPage() {
                 >
                   <Sparkles size={16} className="text-[var(--brand-primary)]" />
                   <span className="text-[var(--brand-primary)] font-medium text-sm">
-                    Diagnóstico Gratuito Limitado
+                    Diagnóstico Técnico Gratuito
                   </span>
                 </motion.div>
 
@@ -491,6 +493,9 @@ export default function InfraestruturaIndustrialPage() {
                     <RocketIcon />
                     SOLICITAR DIAGNÓSTICO DE INFRAESTRUTURA
                   </motion.a>
+                  <div className="mt-4 [&>p]:justify-start">
+                    <CtaReassurance />
+                  </div>
                 </motion.div>
               </div>
 
@@ -797,6 +802,18 @@ export default function InfraestruturaIndustrialPage() {
           </div>
         </div>
       </section>
+
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="INFRA"
+        title="Qual é o desafio da sua planta hoje?"
+        subtitle="Responda 2 perguntas e um engenheiro da AMG já recebe o seu contexto pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de Infraestrutura."
+        questions={[
+            { label: "Preciso de", options: ["Ampliação ou mezanino", "Reforma de piso ou cobertura", "Adequação a NRs (NR-13, NR-35)", "Manutenção preventiva", "Ainda não sei, quero orientação"] },
+            { label: "Tipo de operação", options: ["Indústria", "Centro logístico ou armazém", "Transportadora", "Comércio de grande porte"] }
+        ]}
+      />
 
       {/* Ecossistema de Serviços - Os 4 Pilares */}
       <section className="overflow-hidden relative py-24 bg-slate-800">
@@ -1422,6 +1439,8 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero conversar sobre a minha planta", "INFRA")} ctaLabel="Falar com um engenheiro" />
+
       {/* FAQ Section */}
       <section className="overflow-hidden py-24 bg-slate-900 relative">
         <SectionBg src="tubulacao-pb.jpg" tone="dark" />
@@ -1505,8 +1524,7 @@ export default function InfraestruturaIndustrialPage() {
             </h2>
             <p className="text-[var(--slate-900)]/70 text-lg mb-8 max-w-2xl mx-auto">
               Engenharia de ponta a ponta com responsabilidade técnica integral.
-              Vagas de avaliação gratuita:{" "}
-              <strong className="text-[var(--slate-900)]">7</strong>
+              Converse com um engenheiro e receba um diagnóstico da sua planta.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
@@ -1518,8 +1536,11 @@ export default function InfraestruturaIndustrialPage() {
                 className="inline-flex items-center justify-center gap-2 bg-[var(--slate-900)] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl"
               >
                 <MessageCircle size={20} />
-                FALAR COM ENGENHEIRO: ADEQUAÇÃO URGENTE
+                Falar com um engenheiro agora
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6">
               AMG Soluções em Engenharia | Infraestrutura e Facilities

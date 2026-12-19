@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -340,6 +341,7 @@ export default function ConstrucaoEAmpliacaoPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de Construção e Ampliação e quero falar com um engenheiro", "GALPAO")} />
       <StickyCTA />
 
       {/* 1. Hero */}
@@ -422,7 +424,7 @@ export default function ConstrucaoEAmpliacaoPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex justify-center mb-12"
+              className="flex flex-col items-center gap-4 mb-12"
             >
               <motion.a
                 href={waLink("Quero solicitar um Estudo de Viabilidade")}
@@ -435,6 +437,7 @@ export default function ConstrucaoEAmpliacaoPage() {
                 <ArrowRight size={20} />
                 Solicitar Estudo de Viabilidade
               </motion.a>
+              <CtaReassurance />
             </motion.div>
 
             <motion.div
@@ -470,6 +473,8 @@ export default function ConstrucaoEAmpliacaoPage() {
           <ChevronDown size={32} />
         </motion.div>
       </section>
+
+      <TrustBar />
 
       {/* 2. O maior erro */}
       <section className="overflow-hidden relative py-24 bg-slate-50">
@@ -547,6 +552,18 @@ export default function ConstrucaoEAmpliacaoPage() {
           </div>
         </div>
       </section>
+
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="GALPAO"
+        title="Em que fase está o seu empreendimento?"
+        subtitle="Responda 2 perguntas e receba a orientação de um engenheiro da AMG pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de Construção e Ampliação."
+        questions={[
+            { label: "Fase do projeto", options: ["Tenho o terreno, ainda sem projeto", "Tenho projeto, preciso executar", "Quero ampliar um galpão existente", "Estou avaliando a viabilidade"] },
+            { label: "Área aproximada", options: ["Até 1.000 m²", "1.000 a 5.000 m²", "5.000 a 20.000 m²", "Acima de 20.000 m²"] }
+        ]}
+      />
 
       {/* 3. A AMG resolve todo o empreendimento */}
       <section className="overflow-hidden relative py-24 bg-slate-900">
@@ -1206,6 +1223,8 @@ export default function ConstrucaoEAmpliacaoPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero conversar sobre o meu empreendimento", "GALPAO")} ctaLabel="Conversar sobre o meu projeto" />
+
       {/* 12. FAQ */}
       <section className="overflow-hidden py-24 bg-slate-900 relative">
         <SectionBg src="estrutura-cobertura.jpg" tone="dark" />
@@ -1325,6 +1344,9 @@ export default function ConstrucaoEAmpliacaoPage() {
                 <MessageCircle size={20} />
                 Solicitar Estudo de Viabilidade
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6 flex items-center justify-center gap-2">
               <MapPin size={14} />

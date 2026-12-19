@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -316,6 +317,7 @@ export default function LaudosEEnsaiosPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de Laudos e Ensaios e quero falar com um engenheiro", "LAUDOS")} />
       <StickyCTA />
 
       {/* 1. Hero */}
@@ -399,7 +401,7 @@ export default function LaudosEEnsaiosPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex justify-center mb-12"
+              className="flex flex-col items-center gap-4 mb-12"
             >
               <motion.a
                 href={waLink("Quero solicitar um Diagnóstico Técnico")}
@@ -412,6 +414,7 @@ export default function LaudosEEnsaiosPage() {
                 <ArrowRight size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+              <CtaReassurance />
             </motion.div>
 
             <motion.div
@@ -447,6 +450,8 @@ export default function LaudosEEnsaiosPage() {
           <ChevronDown size={32} />
         </motion.div>
       </section>
+
+      <TrustBar />
 
       {/* 2. O maior erro */}
       <section className="overflow-hidden relative py-24 bg-slate-50">
@@ -522,6 +527,18 @@ export default function LaudosEEnsaiosPage() {
           </div>
         </div>
       </section>
+
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="LAUDOS"
+        title="Qual é a situação dos seus sistemas preventivos?"
+        subtitle="Responda 2 perguntas e um engenheiro da AMG indica o caminho pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de Laudos e Ensaios."
+        questions={[
+            { label: "Situação atual", options: ["Recebi notificação ou exigência", "Laudo vencendo ou vencido", "Exigência da seguradora ou auditoria", "Quero saber se o sistema funciona"] },
+            { label: "Sistemas envolvidos", options: ["Hidrantes e sprinklers", "Alarme e detecção", "Bombas e reservatórios", "Vários sistemas / não sei"] }
+        ]}
+      />
 
       {/* 3. Método AMG 360° */}
       <section className="overflow-hidden relative py-24 bg-slate-900">
@@ -1219,6 +1236,8 @@ export default function LaudosEEnsaiosPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero agendar um ensaio técnico", "LAUDOS")} ctaLabel="Agendar ensaio técnico" />
+
       {/* 12. FAQ */}
       <section className="overflow-hidden py-24 bg-slate-900 relative">
         <SectionBg src="extintores.jpg" tone="dark" />
@@ -1336,6 +1355,9 @@ export default function LaudosEEnsaiosPage() {
                 <MessageCircle size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6 flex items-center justify-center gap-2">
               <MapPin size={14} />

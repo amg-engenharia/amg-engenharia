@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -300,6 +301,7 @@ export default function PpciPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de PPCI e quero falar com um engenheiro", "PPCI")} />
       <StickyCTA />
 
       {/* 1. Hero */}
@@ -381,7 +383,7 @@ export default function PpciPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex justify-center mb-12"
+              className="flex flex-col items-center gap-4 mb-12"
             >
               <motion.a
                 href={waLink("Quero solicitar um Diagnóstico Técnico de PPCI")}
@@ -394,6 +396,7 @@ export default function PpciPage() {
                 <ArrowRight size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+              <CtaReassurance />
             </motion.div>
 
             <motion.div
@@ -429,6 +432,8 @@ export default function PpciPage() {
           <ChevronDown size={32} />
         </motion.div>
       </section>
+
+      <TrustBar />
 
       {/* 2. Seção de Empatia */}
       <section className="overflow-hidden relative py-24 bg-slate-50">
@@ -472,6 +477,18 @@ export default function PpciPage() {
           </div>
         </div>
       </section>
+
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="PPCI"
+        title="Como está o PPCI da sua empresa?"
+        subtitle="Responda 2 perguntas e receba a orientação de um engenheiro da AMG pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de PPCI."
+        questions={[
+            { label: "Situação atual", options: ["AVCB vencido ou vencendo", "Recebi notificação dos Bombeiros", "Obra nova ou ampliação", "Mudança de uso da edificação", "Não sei se estou regular"] },
+            { label: "Tipo de edificação", options: ["Indústria ou galpão", "Centro logístico", "Comércio ou escritórios", "Hospital, laboratório ou escola"] }
+        ]}
+      />
 
       {/* 3. A AMG Resolve Todo o Processo */}
       <section className="overflow-hidden relative py-24 bg-slate-900">
@@ -1092,6 +1109,8 @@ export default function PpciPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero regularizar o PPCI da minha empresa", "PPCI")} ctaLabel="Falar com um especialista em PPCI" />
+
       {/* 11. FAQ */}
       <section className="overflow-hidden py-24 bg-slate-900 relative">
         <SectionBg src="hidrante-agua.jpg" tone="dark" />
@@ -1207,6 +1226,9 @@ export default function PpciPage() {
                 <MessageCircle size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6 flex items-center justify-center gap-2">
               <MapPin size={14} />
