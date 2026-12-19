@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
 import { LeadFormSection } from "@/app/components/lp/LeadForm";
+import { ClientLogos } from "@/app/components/lp/ClientLogos";
 import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
@@ -435,6 +436,8 @@ export default function PpciPage() {
       </section>
 
       <TrustBar />
+
+      <ClientLogos />
 
       {/* 2. Seção de Empatia */}
       <section className="overflow-hidden relative py-24 bg-slate-50">

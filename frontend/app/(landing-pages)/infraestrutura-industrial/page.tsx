@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
 import { LeadFormSection } from "@/app/components/lp/LeadForm";
+import { ClientLogos } from "@/app/components/lp/ClientLogos";
 import { submitLead } from "@/app/lib/leads";
 import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
@@ -675,6 +676,8 @@ export default function InfraestruturaIndustrialPage() {
           </div>
         </div>
       </section>
+
+      <ClientLogos />
 
       {/* Seção de Dores - O Caos vs. A Tranquilidade */}
       <section className="overflow-hidden relative py-24 bg-slate-900">

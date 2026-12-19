@@ -67,3 +67,18 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Faixa de logos de clientes (landing pages) */
+@keyframes logos-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.logos-marquee {
+  animation: logos-marquee 45s linear infinite;
+}
+.logos-marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logos-marquee { animation: none; }
+}
