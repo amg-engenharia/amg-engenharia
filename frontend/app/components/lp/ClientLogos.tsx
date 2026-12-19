@@ -8,6 +8,7 @@ const CLIENTES = [
   { file: "descarpack.png", name: "Descarpack", w: 204, h: 200 },
   { file: "rodonaves.png", name: "Rodonaves Transportes", w: 228, h: 40 },
   { file: "cootravale.png", name: "Cootravale Transportes", w: 342, h: 64 },
+  { file: "copa-e-cia.png", name: "Copa&Cia", w: 413, h: 89 },
   { file: "habitasul.png", name: "Habitasul", w: 520, h: 118 },
   { file: "grupo-ovd.png", name: "Grupo OVD", w: 149, h: 80 },
   { file: "hg-diesel.png", name: "HG Diesel", w: 183, h: 138 },
