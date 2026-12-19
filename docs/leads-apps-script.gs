@@ -1,11 +1,14 @@
 /**
  * AMG - Recebimento de leads do site
- * Planilha: "AMG_Leads_Site" (conta Google da AMG)
+ * Planilha: "AMG_Site_Leads_LandingPages_2026-12" (conta Google da AMG)
  * Publicar como: Implantar > Nova implantação > App da Web
  *   Executar como: Eu | Quem pode acessar: Qualquer pessoa
- * Configurar em Configurações do projeto > Propriedades do script:
- *   TOKEN        = mesma senha da variável LEADS_WEBHOOK_TOKEN na Vercel
+ * Primeira vez: execute a função configurarInicial (cria as propriedades abaixo)
+ * e depois testarEnvio (grava uma linha de teste e envia o e-mail de aviso).
+ * Propriedades do script (Configurações do projeto > Propriedades do script):
+ *   TOKEN        = senha gerada pelo script; a mesma vai na variável LEADS_WEBHOOK_TOKEN da Vercel
  *   EMAIL_AVISO  = mkt@amgengenharia.eng.br
+ *   PLANILHA_ID  = ID da planilha de leads (só se o script não estiver vinculado à planilha)
  */
 
 var ABA = 'Leads';
@@ -21,7 +24,8 @@ function doPost(e) {
       return resposta({ ok: false, error: 'unauthorized' });
     }
 
-    var planilha = SpreadsheetApp.getActiveSpreadsheet();
+    var idPlanilha = props.getProperty('PLANILHA_ID');
+    var planilha = idPlanilha ? SpreadsheetApp.openById(idPlanilha) : SpreadsheetApp.getActiveSpreadsheet();
     var aba = planilha.getSheetByName(ABA) || planilha.insertSheet(ABA);
     if (aba.getLastRow() === 0) {
       aba.appendRow(CABECALHO);
@@ -70,4 +74,24 @@ function texto(valor) {
 function resposta(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function configurarInicial() {
+  var props = PropertiesService.getScriptProperties();
+  props.setProperty('EMAIL_AVISO', 'mkt@amgengenharia.eng.br');
+  props.setProperty('PLANILHA_ID', 'COLE_AQUI_O_ID_DA_PLANILHA');
+  if (!props.getProperty('TOKEN')) {
+    props.setProperty('TOKEN', Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8));
+  }
+  Logger.log('Pronto. O TOKEN está em Configurações do projeto > Propriedades do script.');
+}
+
+function testarEnvio() {
+  var token = PropertiesService.getScriptProperties().getProperty('TOKEN');
+  var saida = doPost({ postData: { contents: JSON.stringify({
+    token: token, pagina: '/teste', ref: 'TESTE', nome: 'Teste do formulário (pode apagar)',
+    empresa: 'AMG', telefone: '(47) 99970-0333', assunto: 'Teste de configuração',
+    mensagem: 'Linha de teste criada pelo script.'
+  }) } });
+  Logger.log(saida.getContent());
 }
