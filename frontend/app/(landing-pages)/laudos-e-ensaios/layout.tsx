@@ -108,7 +108,8 @@ export default function LaudosEEnsaiosLayout({
             email: "amg@amgengenharia.eng.br",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Av. Martin Luther, 111 – Sala 405",
+              streetAddress: "Av. Martin Luther, 111 – Sala 405 – Victor Konder",
+              postalCode: "89030-012",
               addressCountry: "BR",
               addressRegion: "SC",
               addressLocality: "Blumenau",

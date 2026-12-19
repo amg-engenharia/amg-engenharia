@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "NR-35",
     "NR-13",
     "Santa Catarina",
-    "Joinville",
+    "Blumenau",
   ],
   authors: [{ name: "AMG Soluções em Engenharia" }],
   creator: "AMG Soluções em Engenharia",
@@ -92,9 +92,11 @@ export default function RootLayout({
                 "Excelência em construção civil industrial, infraestrutura e facilities. Especialistas em adequações normativas.",
               address: {
                 "@type": "PostalAddress",
+                streetAddress: "Av. Martin Luther, 111 – Sala 405 – Victor Konder",
+                postalCode: "89030-012",
                 addressCountry: "BR",
                 addressRegion: "SC",
-                addressLocality: "Joinville",
+                addressLocality: "Blumenau",
               },
               contactPoint: {
                 "@type": "ContactPoint",
