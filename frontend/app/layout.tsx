@@ -105,6 +105,7 @@ export default function RootLayout({
                 availableLanguage: ["Portuguese"],
               },
               sameAs: [
+                "https://www.instagram.com/amgsolucoesemengenharia/",
                 "https://www.linkedin.com/company/amg-solu%C3%A7%C3%B5es-em-engenharia/",
                 "https://www.facebook.com/profile.php?id=100078754160251",
               ],

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, Globe } from "lucide-react";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { InstagramIcon, LinkedinIcon, FacebookIcon } from "./SocialIcons";
 
 const quickLinks = [
   { label: "Início", href: "/" },
@@ -23,12 +24,17 @@ const services = [
 
 const socialLinks = [
   {
-    icon: Globe,
+    icon: InstagramIcon,
+    label: "Instagram",
+    href: "https://www.instagram.com/amgsolucoesemengenharia/",
+  },
+  {
+    icon: LinkedinIcon,
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/amg-solu%C3%A7%C3%B5es-em-engenharia/",
   },
   {
-    icon: Globe,
+    icon: FacebookIcon,
     label: "Facebook",
     href: "https://www.facebook.com/profile.php?id=100078754160251",
   },
