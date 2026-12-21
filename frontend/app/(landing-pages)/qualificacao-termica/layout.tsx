@@ -46,20 +46,20 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://amgsolucoes.com.br/qualificacao-termica",
+    canonical: "https://www.amgengenharia.eng.br/qualificacao-termica",
   },
   openGraph: {
     title:
       "Qualificação Térmica de Ambientes Climatizados, Refrigerados e Congelados | AMG",
     description:
       "A AMG conduz todo o processo de Qualificação Térmica: planejamento do estudo, monitoramento, tratamento estatístico, interpretação de engenharia e suporte para auditorias.",
-    url: "https://amgsolucoes.com.br/qualificacao-termica",
+    url: "https://www.amgengenharia.eng.br/qualificacao-termica",
     siteName: "AMG Soluções em Engenharia",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "https://amgsolucoes.com.br/og-image-qualificacao-termica.jpg",
+        url: "https://www.amgengenharia.eng.br/og-image-qualificacao-termica.jpg",
         width: 1200,
         height: 630,
         alt: "AMG Soluções em Engenharia - Qualificação Térmica",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
       "Qualificação Térmica de Ambientes Climatizados, Refrigerados e Congelados | AMG",
     description:
       "Engenharia especializada em Qualificação Térmica: do planejamento do estudo ao suporte técnico para auditorias.",
-    images: ["https://amgsolucoes.com.br/og-image-qualificacao-termica.jpg"],
+    images: ["https://www.amgengenharia.eng.br/og-image-qualificacao-termica.jpg"],
   },
   verification: {
     google: "seu-codigo-verificacao-google",
@@ -100,16 +100,17 @@ export default function QualificacaoTermicaLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            "@id": "https://amgsolucoes.com.br/qualificacao-termica",
+            "@id": "https://www.amgengenharia.eng.br/qualificacao-termica",
             name: "AMG Soluções em Engenharia - Qualificação Térmica",
             description:
               "Engenharia especializada em Qualificação Térmica e Mapeamento Térmico de ambientes climatizados, refrigerados e congelados, com estudos conforme RDC 430/653 e suporte técnico para auditorias.",
-            url: "https://amgsolucoes.com.br/qualificacao-termica",
+            url: "https://www.amgengenharia.eng.br/qualificacao-termica",
             telephone: "+554799700333",
             email: "amg@amgengenharia.eng.br",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Av. Martin Luther, 111 – Sala 405",
+              streetAddress: "Av. Martin Luther, 111 – Sala 405 – Victor Konder",
+              postalCode: "89030-012",
               addressCountry: "BR",
               addressRegion: "SC",
               addressLocality: "Blumenau",
@@ -119,8 +120,8 @@ export default function QualificacaoTermicaLayout({
               latitude: "-26.9194",
               longitude: "-49.0661",
             },
-            image: "https://amgsolucoes.com.br/logo-amg.svg",
-            logo: "https://amgsolucoes.com.br/logo-amg.svg",
+            image: "https://www.amgengenharia.eng.br/logo-amg.svg",
+            logo: "https://www.amgengenharia.eng.br/logo-amg.svg",
             priceRange: "$$$",
             openingHoursSpecification: [
               {
@@ -197,7 +198,7 @@ export default function QualificacaoTermicaLayout({
               "@type": "LocalBusiness",
               name: "AMG Soluções em Engenharia",
               telephone: "+554799700333",
-              url: "https://amgsolucoes.com.br",
+              url: "https://www.amgengenharia.eng.br",
             },
             areaServed: {
               "@type": "GeoCircle",
@@ -362,27 +363,27 @@ export default function QualificacaoTermicaLayout({
             "@context": "https://schema.org",
             "@type": "WebPage",
             "@id":
-              "https://amgsolucoes.com.br/qualificacao-termica#webpage",
-            url: "https://amgsolucoes.com.br/qualificacao-termica",
+              "https://www.amgengenharia.eng.br/qualificacao-termica#webpage",
+            url: "https://www.amgengenharia.eng.br/qualificacao-termica",
             name: "Qualificação Térmica de Ambientes Climatizados, Refrigerados e Congelados | AMG",
             isPartOf: {
-              "@id": "https://amgsolucoes.com.br/#website",
+              "@id": "https://www.amgengenharia.eng.br/#website",
             },
             about: {
-              "@id": "https://amgsolucoes.com.br/#organization",
+              "@id": "https://www.amgengenharia.eng.br/#organization",
             },
             description:
               "Engenharia especializada em Qualificação Térmica: planejamento, monitoramento, tratamento estatístico e suporte técnico para auditorias.",
             breadcrumb: {
               "@id":
-                "https://amgsolucoes.com.br/qualificacao-termica#breadcrumb",
+                "https://www.amgengenharia.eng.br/qualificacao-termica#breadcrumb",
             },
             inLanguage: "pt-BR",
             potentialAction: [
               {
                 "@type": "ReadAction",
                 target: [
-                  "https://amgsolucoes.com.br/qualificacao-termica",
+                  "https://www.amgengenharia.eng.br/qualificacao-termica",
                 ],
               },
             ],
@@ -402,13 +403,13 @@ export default function QualificacaoTermicaLayout({
                 "@type": "ListItem",
                 position: 1,
                 name: "Home",
-                item: "https://amgsolucoes.com.br",
+                item: "https://www.amgengenharia.eng.br",
               },
               {
                 "@type": "ListItem",
                 position: 2,
                 name: "Qualificação Térmica",
-                item: "https://amgsolucoes.com.br/qualificacao-termica",
+                item: "https://www.amgengenharia.eng.br/qualificacao-termica",
               },
             ],
           }),

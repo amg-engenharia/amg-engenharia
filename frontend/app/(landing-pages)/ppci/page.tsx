@@ -1,5 +1,10 @@
 "use client";
 
+import Image from "next/image";
+import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
+import { ClientLogos } from "@/app/components/lp/ClientLogos";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -52,7 +57,7 @@ const WHATSAPP_NUMBER = "554799700333";
 
 function waLink(text: string) {
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
-    text
+    `${text} (ref. PPCI)`
   )}`;
 }
 
@@ -298,12 +303,21 @@ export default function PpciPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de PPCI e quero falar com um engenheiro", "PPCI")} />
       <StickyCTA />
 
       {/* 1. Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[var(--slate-900)]">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)] via-[var(--slate-800)] to-[var(--slate-900)]" />
+          <Image
+            src="/images/lp/ppci-hero.jpg"
+            alt="Rede de sprinklers e tubulação de combate a incêndio"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)]/90 via-[var(--slate-900)]/70 to-[var(--slate-900)]/85" />
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -371,7 +385,7 @@ export default function PpciPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex justify-center mb-12"
+              className="flex flex-col items-center gap-4 mb-12"
             >
               <motion.a
                 href={waLink("Quero solicitar um Diagnóstico Técnico de PPCI")}
@@ -384,6 +398,7 @@ export default function PpciPage() {
                 <ArrowRight size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+              <CtaReassurance />
             </motion.div>
 
             <motion.div
@@ -420,9 +435,14 @@ export default function PpciPage() {
         </motion.div>
       </section>
 
+      <TrustBar />
+
+      <ClientLogos />
+
       {/* 2. Seção de Empatia */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="planta-azul.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -462,9 +482,22 @@ export default function PpciPage() {
         </div>
       </section>
 
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="PPCI"
+        title="Como está o PPCI da sua empresa?"
+        subtitle="Responda 2 perguntas e receba a orientação de um engenheiro da AMG pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de PPCI."
+        questions={[
+            { label: "Situação atual", options: ["AVCB vencido ou vencendo", "Recebi notificação dos Bombeiros", "Obra nova ou ampliação", "Mudança de uso da edificação", "Não sei se estou regular"] },
+            { label: "Tipo de edificação", options: ["Indústria ou galpão", "Centro logístico", "Comércio ou escritórios", "Hospital, laboratório ou escola"] }
+        ]}
+      />
+
       {/* 3. A AMG Resolve Todo o Processo */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="caixa-hidrante.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -739,6 +772,17 @@ export default function PpciPage() {
         </div>
       </section>
 
+      {/* Faixa de imagem */}
+      <ImageBand
+        src="extintores.jpg"
+        alt="Extintores de incêndio alinhados na parede"
+        eyebrow="Aprovação no Corpo de Bombeiros"
+        title="PPCI aprovado sem idas e vindas."
+        text="Cuidamos do levantamento, do projeto, da execução e da vistoria até o certificado sair."
+        ctaLabel="Solicitar diagnóstico técnico"
+        ctaHref={waLink("Quero solicitar um diagnóstico do meu PPCI")}
+      />
+
       {/* 5. Nosso Diferencial */}
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -780,8 +824,9 @@ export default function PpciPage() {
       </section>
 
       {/* 6. Nossa Metodologia */}
-      <section className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="plantas.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -853,6 +898,16 @@ export default function PpciPage() {
             </h2>
           </motion.div>
 
+          <PhotoMosaic
+            className="mb-12"
+            items={[
+              {src: "coletor-hidrantes.jpg", alt: "Coletor de hidrantes vermelho", label: "Hidrantes"},
+              {src: "alarme.jpg", alt: "Alarme de incêndio na parede", label: "Alarme e detecção"},
+              {src: "mangueiras.jpg", alt: "Mangueiras de incêndio", label: "Mangueiras e abrigos"},
+              {src: "extintor.jpg", alt: "Extintor de incêndio", label: "Extintores"}
+            ]}
+          />
+
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {specializedServices.map((item, index) => {
               const Icon = serviceIcons[index] ?? ShieldCheck;
@@ -911,9 +966,50 @@ export default function PpciPage() {
         </div>
       </section>
 
+      {/* AMG em campo - fotos reais */}
+      <section className="py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+              A AMG em campo
+            </h2>
+            <p className="text-slate-600 max-w-2xl mx-auto mt-4 text-lg">
+              Registros reais de testes feitos pela nossa equipe em sistemas preventivos de clientes.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8">
+            <figure className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-lg">
+              <Image
+                src="/images/lp/ppci-teste-alarme.jpg"
+                alt="Teste de nível sonoro do alarme de incêndio com decibelímetro"
+                fill
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 to-transparent p-5 text-sm font-medium text-white">
+                Teste do alarme de incêndio com decibelímetro
+              </figcaption>
+            </figure>
+            <figure className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-lg">
+              <Image
+                src="/images/lp/laudos-teste-pressao.jpg"
+                alt="Teste de pressão na rede de hidrantes com manômetro"
+                fill
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 to-transparent p-5 text-sm font-medium text-white">
+                Teste de pressão na rede de hidrantes
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       {/* 9. Autoridade Técnica */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="plantas.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -975,8 +1071,9 @@ export default function PpciPage() {
       </section>
 
       {/* 10. Processo de Atendimento */}
-      <section className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="coletor-hidrantes.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1016,8 +1113,11 @@ export default function PpciPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero regularizar o PPCI da minha empresa", "PPCI")} ctaLabel="Falar com um especialista em PPCI" />
+
       {/* 11. FAQ */}
-      <section className="py-24 bg-slate-900 relative">
+      <section className="overflow-hidden py-24 bg-slate-900 relative">
+        <SectionBg src="hidrante-agua.jpg" tone="dark" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(240,196,45,0.05),transparent_50%)]" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -1098,8 +1198,18 @@ export default function PpciPage() {
         </div>
       </section>
 
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="PPCI"
+        assunto="PPCI"
+        title="Regularize o PPCI da sua empresa com quem resolve tudo."
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para avaliar a sua edificação."
+        bullets={["Do levantamento à aprovação no Corpo de Bombeiros", "Projeto, execução, testes e vistoria", "Proposta com escopo, prazo e preço por escrito"]}
+      />
+
       {/* 12. CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
+        <SectionBg src="extintores.jpg" tone="brand" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
@@ -1129,6 +1239,9 @@ export default function PpciPage() {
                 <MessageCircle size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6 flex items-center justify-center gap-2">
               <MapPin size={14} />

@@ -44,20 +44,20 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://amgsolucoes.com.br/construcao-e-ampliacao",
+    canonical: "https://www.amgengenharia.eng.br/construcao-e-ampliacao",
   },
   openGraph: {
     title:
       "Construção de Galpões Industriais e Centros Logísticos Turn Key | AMG",
     description:
       "A AMG desenvolve e entrega galpões industriais, centros logísticos e ampliações industriais em regime Turn Key, coordenando todas as disciplinas da obra — da viabilidade técnica à entrega das chaves.",
-    url: "https://amgsolucoes.com.br/construcao-e-ampliacao",
+    url: "https://www.amgengenharia.eng.br/construcao-e-ampliacao",
     siteName: "AMG Soluções em Engenharia",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "https://amgsolucoes.com.br/og-image-construcao.jpg",
+        url: "https://www.amgengenharia.eng.br/og-image-construcao.jpg",
         width: 1200,
         height: 630,
         alt: "AMG Soluções em Engenharia - Construção de Galpões Industriais e Centros Logísticos",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
       "Construção de Galpões Industriais e Centros Logísticos Turn Key | AMG",
     description:
       "Engenharia consultiva Turn Key para galpões industriais, centros logísticos e ampliações. Da viabilidade à entrega das chaves.",
-    images: ["https://amgsolucoes.com.br/og-image-construcao.jpg"],
+    images: ["https://www.amgengenharia.eng.br/og-image-construcao.jpg"],
   },
   verification: {
     google: "seu-codigo-verificacao-google",
@@ -98,16 +98,17 @@ export default function ConstrucaoEAmpliacaoLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            "@id": "https://amgsolucoes.com.br/construcao-e-ampliacao",
+            "@id": "https://www.amgengenharia.eng.br/construcao-e-ampliacao",
             name: "AMG Soluções em Engenharia - Construção Industrial Turn Key",
             description:
               "Engenharia consultiva especializada em construção de galpões industriais, centros logísticos, ampliações industriais e empreendimentos Built to Suit (BTS), em regime Turn Key.",
-            url: "https://amgsolucoes.com.br/construcao-e-ampliacao",
+            url: "https://www.amgengenharia.eng.br/construcao-e-ampliacao",
             telephone: "+554799700333",
             email: "amg@amgengenharia.eng.br",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Av. Martin Luther, 111 – Sala 405",
+              streetAddress: "Av. Martin Luther, 111 – Sala 405 – Victor Konder",
+              postalCode: "89030-012",
               addressCountry: "BR",
               addressRegion: "SC",
               addressLocality: "Blumenau",
@@ -117,8 +118,8 @@ export default function ConstrucaoEAmpliacaoLayout({
               latitude: "-26.9194",
               longitude: "-49.0661",
             },
-            image: "https://amgsolucoes.com.br/logo-amg.svg",
-            logo: "https://amgsolucoes.com.br/logo-amg.svg",
+            image: "https://www.amgengenharia.eng.br/logo-amg.svg",
+            logo: "https://www.amgengenharia.eng.br/logo-amg.svg",
             priceRange: "$$$",
             openingHoursSpecification: [
               {
@@ -196,7 +197,7 @@ export default function ConstrucaoEAmpliacaoLayout({
               "@type": "LocalBusiness",
               name: "AMG Soluções em Engenharia",
               telephone: "+554799700333",
-              url: "https://amgsolucoes.com.br",
+              url: "https://www.amgengenharia.eng.br",
             },
             areaServed: {
               "@type": "GeoCircle",
@@ -320,26 +321,26 @@ export default function ConstrucaoEAmpliacaoLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "@id": "https://amgsolucoes.com.br/construcao-e-ampliacao#webpage",
-            url: "https://amgsolucoes.com.br/construcao-e-ampliacao",
+            "@id": "https://www.amgengenharia.eng.br/construcao-e-ampliacao#webpage",
+            url: "https://www.amgengenharia.eng.br/construcao-e-ampliacao",
             name: "Construção de Galpões Industriais e Centros Logísticos Turn Key | AMG",
             isPartOf: {
-              "@id": "https://amgsolucoes.com.br/#website",
+              "@id": "https://www.amgengenharia.eng.br/#website",
             },
             about: {
-              "@id": "https://amgsolucoes.com.br/#organization",
+              "@id": "https://www.amgengenharia.eng.br/#organization",
             },
             description:
               "Engenharia consultiva para construção de galpões industriais, centros logísticos e ampliações industriais em regime Turn Key.",
             breadcrumb: {
               "@id":
-                "https://amgsolucoes.com.br/construcao-e-ampliacao#breadcrumb",
+                "https://www.amgengenharia.eng.br/construcao-e-ampliacao#breadcrumb",
             },
             inLanguage: "pt-BR",
             potentialAction: [
               {
                 "@type": "ReadAction",
-                target: ["https://amgsolucoes.com.br/construcao-e-ampliacao"],
+                target: ["https://www.amgengenharia.eng.br/construcao-e-ampliacao"],
               },
             ],
           }),
@@ -358,13 +359,13 @@ export default function ConstrucaoEAmpliacaoLayout({
                 "@type": "ListItem",
                 position: 1,
                 name: "Home",
-                item: "https://amgsolucoes.com.br",
+                item: "https://www.amgengenharia.eng.br",
               },
               {
                 "@type": "ListItem",
                 position: 2,
                 name: "Construção e Ampliação Industrial",
-                item: "https://amgsolucoes.com.br/construcao-e-ampliacao",
+                item: "https://www.amgengenharia.eng.br/construcao-e-ampliacao",
               },
             ],
           }),

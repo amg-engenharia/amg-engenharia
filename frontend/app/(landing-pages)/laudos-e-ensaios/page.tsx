@@ -1,5 +1,10 @@
 "use client";
 
+import Image from "next/image";
+import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
+import { ClientLogos } from "@/app/components/lp/ClientLogos";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -50,7 +55,7 @@ const WHATSAPP_NUMBER = "554799700333";
 
 function waLink(text: string) {
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
-    text
+    `${text} (ref. LAUDOS)`
   )}`;
 }
 
@@ -314,12 +319,21 @@ export default function LaudosEEnsaiosPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de Laudos e Ensaios e quero falar com um engenheiro", "LAUDOS")} />
       <StickyCTA />
 
       {/* 1. Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[var(--slate-900)]">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)] via-[var(--slate-800)] to-[var(--slate-900)]" />
+          <Image
+            src="/images/lp/laudos-hero.jpg"
+            alt="Tubulações e válvulas de sistema hidráulico industrial"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)]/90 via-[var(--slate-900)]/70 to-[var(--slate-900)]/85" />
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -389,7 +403,7 @@ export default function LaudosEEnsaiosPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex justify-center mb-12"
+              className="flex flex-col items-center gap-4 mb-12"
             >
               <motion.a
                 href={waLink("Quero solicitar um Diagnóstico Técnico")}
@@ -402,6 +416,7 @@ export default function LaudosEEnsaiosPage() {
                 <ArrowRight size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+              <CtaReassurance />
             </motion.div>
 
             <motion.div
@@ -438,9 +453,14 @@ export default function LaudosEEnsaiosPage() {
         </motion.div>
       </section>
 
+      <TrustBar />
+
+      <ClientLogos />
+
       {/* 2. O maior erro */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="tubulacao-pb.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -512,9 +532,22 @@ export default function LaudosEEnsaiosPage() {
         </div>
       </section>
 
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="LAUDOS"
+        title="Qual é a situação dos seus sistemas preventivos?"
+        subtitle="Responda 2 perguntas e um engenheiro da AMG indica o caminho pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de Laudos e Ensaios."
+        questions={[
+            { label: "Situação atual", options: ["Recebi notificação ou exigência", "Laudo vencendo ou vencido", "Exigência da seguradora ou auditoria", "Quero saber se o sistema funciona"] },
+            { label: "Sistemas envolvidos", options: ["Hidrantes e sprinklers", "Alarme e detecção", "Bombas e reservatórios", "Vários sistemas / não sei"] }
+        ]}
+      />
+
       {/* 3. Método AMG 360° */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="valvulas.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -805,6 +838,17 @@ export default function LaudosEEnsaiosPage() {
         </div>
       </section>
 
+      {/* Faixa de imagem */}
+      <ImageBand
+        src="hidrante-agua.jpg"
+        alt="Hidrante sendo testado com água"
+        eyebrow="Ensaios em campo"
+        title="Só o teste prova que o sistema funciona."
+        text="Medimos pressão, vazão e desempenho real dos sistemas, com laudo técnico e ART."
+        ctaLabel="Agendar ensaio técnico"
+        ctaHref={waLink("Quero agendar um ensaio técnico")}
+      />
+
       {/* 5. Quais sistemas avaliamos */}
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -819,6 +863,16 @@ export default function LaudosEEnsaiosPage() {
               Quais sistemas avaliamos
             </h2>
           </motion.div>
+
+          <PhotoMosaic
+            className="mb-12"
+            items={[
+              {src: "hidrante-valvulas.jpg", alt: "Válvulas de hidrante", label: "Hidrantes e sprinklers"},
+              {src: "acionador-alarme.jpg", alt: "Acionador manual de alarme de incêndio", label: "Alarme e detecção"},
+              {src: "extintor.jpg", alt: "Extintor de incêndio na parede", label: "Extintores e sinalização"},
+              {src: "mangueiras.jpg", alt: "Mangueiras de incêndio organizadas", label: "Mangueiras e casa de bombas"}
+            ]}
+          />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {systemsEvaluated.map((item, index) => {
@@ -865,8 +919,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 6. Muito além dos ensaios */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="tubulacao-industrial.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -912,8 +967,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 7. O Diferencial AMG */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="medicao-tecnica.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -951,8 +1007,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 8. Metodologia */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="planta-azul.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1041,6 +1098,46 @@ export default function LaudosEEnsaiosPage() {
         </div>
       </section>
 
+      {/* AMG em campo - fotos reais */}
+      <section className="py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+              Ensaios feitos em campo
+            </h2>
+            <p className="text-slate-600 max-w-2xl mx-auto mt-4 text-lg">
+              Registros reais de ensaios executados pela equipe AMG.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-8">
+            <figure className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-lg">
+              <Image
+                src="/images/lp/laudos-teste-pressao.jpg"
+                alt="Ensaio de pressão em rede hidráulica com manômetro"
+                fill
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 to-transparent p-5 text-sm font-medium text-white">
+                Ensaio de pressão na rede de hidrantes
+              </figcaption>
+            </figure>
+            <figure className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-lg">
+              <Image
+                src="/images/lp/laudos-manometro.jpg"
+                alt="Manômetro usado em ensaio de estanqueidade"
+                fill
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 to-transparent p-5 text-sm font-medium text-white">
+                Leitura de manômetro em ensaio de estanqueidade
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       {/* 10. Autoridade Técnica */}
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1106,8 +1203,9 @@ export default function LaudosEEnsaiosPage() {
       </section>
 
       {/* 11. Processo de Atendimento */}
-      <section className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="tubulacao-industrial.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1142,8 +1240,11 @@ export default function LaudosEEnsaiosPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero agendar um ensaio técnico", "LAUDOS")} ctaLabel="Agendar ensaio técnico" />
+
       {/* 12. FAQ */}
-      <section className="py-24 bg-slate-900 relative">
+      <section className="overflow-hidden py-24 bg-slate-900 relative">
+        <SectionBg src="extintores.jpg" tone="dark" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(240,196,45,0.05),transparent_50%)]" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -1224,8 +1325,18 @@ export default function LaudosEEnsaiosPage() {
         </div>
       </section>
 
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="LAUDOS"
+        assunto="Laudos e ensaios"
+        title="Descubra se os seus sistemas preventivos funcionam de verdade."
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para planejar os ensaios."
+        bullets={["Ensaios em campo com laudo e ART", "Plano de correções, não só um documento", "Acompanhamento até a regularização"]}
+      />
+
       {/* 13. CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
+        <SectionBg src="hidrante-valvulas.jpg" tone="brand" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
@@ -1257,6 +1368,9 @@ export default function LaudosEEnsaiosPage() {
                 <MessageCircle size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6 flex items-center justify-center gap-2">
               <MapPin size={14} />

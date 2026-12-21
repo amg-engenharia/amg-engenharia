@@ -27,7 +27,9 @@ export default function MenuComponent() {
   };
 
   const whatsappUrl = (text: string) =>
-    `https://api.whatsapp.com/send?phone=554799700333&text=${encodeURIComponent(text)}`;
+    `https://api.whatsapp.com/send?phone=554799700333&text=${encodeURIComponent(
+      `${text} (ref. SITE)`
+    )}`;
 
   return (
     <div className="sticky top-0 z-50">

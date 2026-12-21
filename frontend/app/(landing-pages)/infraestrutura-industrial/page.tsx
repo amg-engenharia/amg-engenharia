@@ -1,5 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
+import { ClientLogos } from "@/app/components/lp/ClientLogos";
+import { submitLead } from "@/app/lib/leads";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import {
   motion,
@@ -15,7 +21,6 @@ import {
   TrendingUp,
   Clock,
   Shield,
-  Users,
   Phone,
   Calendar,
   Sparkles,
@@ -95,11 +100,11 @@ function StickyCTA() {
             <div className="flex items-center gap-4">
               <div className="hidden sm:flex items-center gap-2 text-white/80 text-sm">
                 <Sparkles size={16} className="text-[var(--brand-primary)]" />
-                <span>Oferta limitada: Diagnóstico gratuito</span>
+                <span>Diagnóstico técnico gratuito da sua planta</span>
               </div>
             </div>
             <motion.a
-              href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20meu%20diagnóstico%20gratuito"
+              href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20meu%20diagnóstico%20gratuito%20(ref.%20INFRA)"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
@@ -161,7 +166,7 @@ function ExitPopup({ onClose }: { onClose: () => void }) {
             no primeiro projeto
           </p>
           <motion.a
-            href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20receber%20meu%20diagnóstico%20gratuito%20e%20desconto"
+            href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20receber%20meu%20diagnóstico%20gratuito%20e%20desconto%20(ref.%20INFRA)"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.02 }}
@@ -247,27 +252,6 @@ const transformations = [
   },
 ];
 
-const testimonials = [
-  {
-    name: "Carlos Mendes",
-    role: "Diretor Industrial",
-    company: "Metalúrgica Sul",
-    text: "A AMG modernizou nossa unidade fabril completamente. Reduzimos paradas em 70% e expandimos a capacidade produtiva em 30% em apenas 6 meses de parceria.",
-  },
-  {
-    name: "Ana Paula Rocha",
-    role: "Gerente de Operações",
-    company: "Indústria Alimentícia Norte",
-    text: "Excelência técnica e comprometimento com prazos. A análise dimensional da AMG nos permitiu economizar 20% do investimento inicial previsto.",
-  },
-  {
-    name: "Roberto Silva",
-    role: "CEO",
-    company: "Elite Móveis Corporativos",
-    text: "Encontramos na AMG o parceiro estratégico que precisávamos para reestruturar nosso complexo industrial. Conhecimento técnico superior e resultados concretos.",
-  },
-];
-
 const faqs = [
   {
     question: "Quais tipos de serviços de infraestrutura a AMG realiza?",
@@ -338,6 +322,7 @@ export default function InfraestruturaIndustrialPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
@@ -361,14 +346,25 @@ export default function InfraestruturaIndustrialPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simular envio
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const ok = await submitLead({
+      nome: formData.name,
+      email: formData.email,
+      telefone: formData.phone,
+      empresa: formData.company,
+      assunto: "Diagnóstico de infraestrutura (formulário do topo)",
+      ref: "INFRA",
+    });
     setIsSubmitting(false);
-    setShowSuccess(true);
+    if (ok) {
+      setShowSuccess(true);
+    } else {
+      setSubmitError(true);
+    }
   };
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de Infraestrutura e quero falar com um engenheiro", "INFRA")} />
       <StickyCTA />
 
       {/* Exit Popup */}
@@ -380,7 +376,15 @@ export default function InfraestruturaIndustrialPage() {
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[var(--slate-900)]">
         {/* Background animado */}
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)] via-[var(--slate-800)] to-[var(--slate-900)]" />
+          <Image
+            src="/images/lp/infra-hero.jpg"
+            alt="Galpão industrial em obra de ampliação com mezanino metálico"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)]/90 via-[var(--slate-900)]/70 to-[var(--slate-900)]/85" />
           <motion.div
             animate={{
               scale: [1, 1.2, 1],
@@ -415,7 +419,7 @@ export default function InfraestruturaIndustrialPage() {
                 >
                   <Sparkles size={16} className="text-[var(--brand-primary)]" />
                   <span className="text-[var(--brand-primary)] font-medium text-sm">
-                    Diagnóstico Gratuito Limitado
+                    Diagnóstico Técnico Gratuito
                   </span>
                 </motion.div>
 
@@ -493,7 +497,7 @@ export default function InfraestruturaIndustrialPage() {
                   className="flex flex-wrap gap-4"
                 >
                   <motion.a
-                    href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Diagnóstico%20de%20Infraestrutura"
+                    href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Diagnóstico%20de%20Infraestrutura%20(ref.%20INFRA)"
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.02 }}
@@ -503,6 +507,9 @@ export default function InfraestruturaIndustrialPage() {
                     <RocketIcon />
                     SOLICITAR DIAGNÓSTICO DE INFRAESTRUTURA
                   </motion.a>
+                  <div className="mt-4 [&>p]:justify-start">
+                    <CtaReassurance />
+                  </div>
                 </motion.div>
               </div>
 
@@ -592,6 +599,12 @@ export default function InfraestruturaIndustrialPage() {
                           )}
                         </motion.button>
                       </form>
+                      {submitError && (
+                        <p className="text-red-300 text-sm text-center mt-4">
+                          Não conseguimos enviar agora. Fale com a gente pelo
+                          WhatsApp no botão verde.
+                        </p>
+                      )}
                       <p className="text-white/40 text-xs text-center mt-4">
                         🔒 Seus dados estão seguros. Sem spam.
                       </p>
@@ -605,10 +618,10 @@ export default function InfraestruturaIndustrialPage() {
                         Solicitação Enviada!
                       </h3>
                       <p className="text-white/70 mb-6">
-                        Nossa equipe entrará em contato em até 24 horas.
+                        Um engenheiro da AMG vai falar com você em até 1 dia útil.
                       </p>
                       <motion.a
-                        href="https://api.whatsapp.com/send?phone=554799700333"
+                        href="https://api.whatsapp.com/send?phone=554799700333&text=Olá!%20Vim%20pela%20página%20de%20Infraestrutura%20(ref.%20INFRA)"
                         target="_blank"
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.02 }}
@@ -637,8 +650,9 @@ export default function InfraestruturaIndustrialPage() {
       </section>
 
       {/* Stats Bar */}
-      <section className="py-12 bg-[var(--slate-900)] border-y border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-12 bg-[var(--slate-900)] border-y border-white/10">
+        <SectionBg src="armazem-equipe.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { value: 150, suffix: "+", label: "Projetos Entregues" },
@@ -663,9 +677,12 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
+      <ClientLogos />
+
       {/* Seção de Dores - O Caos vs. A Tranquilidade */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="valvulas.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -808,9 +825,22 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="INFRA"
+        title="Qual é o desafio da sua planta hoje?"
+        subtitle="Responda 2 perguntas e um engenheiro da AMG já recebe o seu contexto pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de Infraestrutura."
+        questions={[
+            { label: "Preciso de", options: ["Ampliação ou mezanino", "Reforma de piso ou cobertura", "Adequação a NRs (NR-13, NR-35)", "Manutenção preventiva", "Ainda não sei, quero orientação"] },
+            { label: "Tipo de operação", options: ["Indústria", "Centro logístico ou armazém", "Transportadora", "Comércio de grande porte"] }
+        ]}
+      />
+
       {/* Ecossistema de Serviços - Os 4 Pilares */}
-      <section className="py-24 bg-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-800">
+        <SectionBg src="fabrica-interior.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -825,6 +855,16 @@ export default function InfraestruturaIndustrialPage() {
               Soluções completas para seu ativo industrial
             </h2>
           </motion.div>
+
+          <PhotoMosaic
+            className="mb-12"
+            items={[
+              {src: "reforco-pilar.jpg", alt: "Reforço estrutural de pilar em galpão industrial", label: "Adaptação e evolução"},
+              {src: "medicao-tecnica.jpg", alt: "Técnico fazendo medição em equipamento industrial", label: "Manutenção e recuperação"},
+              {src: "trabalho-altura.jpg", alt: "Trabalhador com cinto e capacete em trabalho em altura", label: "Segurança e utilidades"},
+              {src: "painel-eletrico.jpg", alt: "Painel elétrico industrial organizado", label: "Adequação normativa"}
+            ]}
+          />
 
           <div className="grid md:grid-cols-2 gap-6">
             {/* Pilar 1: Adaptação e Evolução */}
@@ -1097,7 +1137,7 @@ export default function InfraestruturaIndustrialPage() {
                   Preservação Patrimonial
                 </p>
                 <motion.a
-                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Care"
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Care%20(ref.%20INFRA)"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
@@ -1175,7 +1215,7 @@ export default function InfraestruturaIndustrialPage() {
                   de Produtividade
                 </p>
                 <motion.a
-                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Evolution"
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20conhecer%20o%20Plano%20Evolution%20(ref.%20INFRA)"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
@@ -1246,7 +1286,7 @@ export default function InfraestruturaIndustrialPage() {
                   Proteção Jurídica (ART)
                 </p>
                 <motion.a
-                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Inspeção%20Técnica%20NR-13%20ou%20NR-35"
+                  href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20solicitar%20Inspeção%20Técnica%20NR-13%20ou%20NR-35%20(ref.%20INFRA)"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
@@ -1261,9 +1301,21 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
+      {/* Faixa de imagem */}
+      <ImageBand
+        src="engenheiros-obra.jpg"
+        alt="Engenheiros orientando equipe em obra industrial"
+        eyebrow="Engenharia com a fábrica funcionando"
+        title="Sua operação não para enquanto a gente trabalha."
+        text="Planejamos cada etapa da obra em torno dos seus turnos, para ampliar, reformar e adequar sem interromper a produção."
+        ctaLabel="Falar com um engenheiro"
+        ctaHref="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20falar%20com%20um%20engenheiro%20sobre%20minha%20planta%20%28ref.%20INFRA%29"
+      />
+
       {/* Transformações - Resultados Estratégicos */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="armazem-equipe.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1307,71 +1359,10 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-24 bg-[var(--bg-white)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--brand-primary)]/10 text-[var(--brand-primary)] font-medium text-sm mb-4">
-              <Users size={16} />
-              Depoimentos
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--text-primary)] mb-4">
-              O que dizem nossos clientes
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15 }}
-                className="bg-[var(--slate-50)] rounded-3xl p-8 relative"
-              >
-                <div className="text-brand-primary text-4xl font-serif absolute top-4 left-6">
-                  &ldquo;
-                </div>
-                <p className="text-[var(--text-primary)] mb-6 pt-6 relative z-10">
-                  {testimonial.text}
-                </p>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[var(--brand-primary)]/20 flex items-center justify-center text-[var(--brand-primary)] font-bold">
-                    {testimonial.name[0]}
-                  </div>
-                  <div>
-                    <div className="font-bold text-[var(--text-primary)]">
-                      {testimonial.name}
-                    </div>
-                    <div className="text-sm text-[var(--text-secondary)]">
-                      {testimonial.role} • {testimonial.company}
-                    </div>
-                  </div>
-                </div>
-                <div className="flex gap-1 mt-4">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Sparkles
-                      key={star}
-                      size={16}
-                      className="text-[var(--brand-primary)]"
-                    />
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Seção de Autoridade - Por que a AMG? */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="galpao-vazio.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1470,8 +1461,11 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero conversar sobre a minha planta", "INFRA")} ctaLabel="Falar com um engenheiro" />
+
       {/* FAQ Section */}
-      <section className="py-24 bg-slate-900 relative">
+      <section className="overflow-hidden py-24 bg-slate-900 relative">
+        <SectionBg src="tubulacao-pb.jpg" tone="dark" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(240,196,45,0.05),transparent_50%)]" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -1536,8 +1530,18 @@ export default function InfraestruturaIndustrialPage() {
         </div>
       </section>
 
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="INFRA"
+        assunto="Infraestrutura industrial"
+        title="Conte o desafio da sua planta e receba o diagnóstico gratuito."
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para entender a sua operação."
+        bullets={["Diagnóstico técnico gratuito da sua planta", "Planejamento sem parar a produção", "ART e documentação completa"]}
+      />
+
       {/* CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
+        <SectionBg src="solda.jpg" tone="brand" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
@@ -1551,12 +1555,11 @@ export default function InfraestruturaIndustrialPage() {
             </h2>
             <p className="text-[var(--slate-900)]/70 text-lg mb-8 max-w-2xl mx-auto">
               Engenharia de ponta a ponta com responsabilidade técnica integral.
-              Vagas de avaliação gratuita:{" "}
-              <strong className="text-[var(--slate-900)]">7</strong>
+              Converse com um engenheiro e receba um diagnóstico da sua planta.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
-                href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20falar%20com%20Engenheiro%20sobre%20Adequação%20Urgente"
+                href="https://api.whatsapp.com/send?phone=554799700333&text=Quero%20falar%20com%20Engenheiro%20sobre%20Adequação%20Urgente%20(ref.%20INFRA)"
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.02 }}
@@ -1564,8 +1567,11 @@ export default function InfraestruturaIndustrialPage() {
                 className="inline-flex items-center justify-center gap-2 bg-[var(--slate-900)] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-xl"
               >
                 <MessageCircle size={20} />
-                FALAR COM ENGENHEIRO: ADEQUAÇÃO URGENTE
+                Falar com um engenheiro agora
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6">
               AMG Soluções em Engenharia | Infraestrutura e Facilities

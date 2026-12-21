@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Menu from "../components/Menu";
 import Footer from "../components/Footer";
+import { submitLead } from "../lib/leads";
 
 const contactInfo = [
   {
@@ -72,16 +73,37 @@ export default function ContatoPage() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const subjectLabels: Record<string, string> = {
+    orcamento: "Solicitar Orçamento",
+    engenharia: "Apoio Engenharia",
+    suporte: "Suporte Técnico",
+    parceria: "Proposta de Parceria",
+    outro: "Outro",
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate form submission
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    setSending(true);
+    setSubmitError(false);
+    const ok = await submitLead({
+      nome: formData.name,
+      email: formData.email,
+      telefone: formData.phone,
+      empresa: formData.company,
+      assunto: subjectLabels[formData.subject] ?? formData.subject,
+      mensagem: formData.message,
+      ref: "SITE",
+    });
+    setSending(false);
+    if (ok) setSubmitted(true);
+    else setSubmitError(true);
   };
 
   const whatsappUrl = (text: string) =>
-    `https://api.whatsapp.com/send?phone=554799700333&text=${encodeURIComponent(text)}`;
+    `https://api.whatsapp.com/send?phone=554799700333&text=${encodeURIComponent(`${text} (ref. SITE)`)}`;
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
@@ -283,7 +305,7 @@ export default function ContatoPage() {
                     Mensagem Enviada!
                   </h3>
                   <p className="text-[var(--text-secondary)]">
-                    Retornaremos em breve.
+                    Retornaremos em até 1 dia útil.
                   </p>
                 </motion.div>
               ) : (
@@ -427,15 +449,22 @@ export default function ContatoPage() {
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     type="submit"
-                    className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-lg transition-all"
+                    disabled={sending}
+                    className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-lg transition-all disabled:opacity-60"
                     style={{
                       backgroundColor: "var(--brand-primary)",
                       color: "var(--text-primary)",
                     }}
                   >
                     <Send size={18} />
-                    Enviar Mensagem
+                    {sending ? "Enviando..." : "Enviar Mensagem"}
                   </motion.button>
+                  {submitError && (
+                    <p className="text-sm text-red-600">
+                      Não conseguimos enviar agora. Tente de novo ou fale com a
+                      gente pelo WhatsApp (47) 99970-0333.
+                    </p>
+                  )}
                 </form>
               )}
             </motion.div>

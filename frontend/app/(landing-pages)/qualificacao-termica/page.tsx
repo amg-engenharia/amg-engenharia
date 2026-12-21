@@ -1,5 +1,10 @@
 "use client";
 
+import Image from "next/image";
+import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
+import { ClientLogos } from "@/app/components/lp/ClientLogos";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -52,7 +57,7 @@ const WHATSAPP_NUMBER = "554799700333";
 
 function waLink(text: string) {
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
-    text
+    `${text} (ref. TERMICA)`
   )}`;
 }
 
@@ -288,12 +293,21 @@ export default function QualificacaoTermicaPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de Qualificação Térmica e quero falar com um engenheiro", "TERMICA")} />
       <StickyCTA />
 
       {/* 1. Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[var(--slate-900)]">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)] via-[var(--slate-800)] to-[var(--slate-900)]" />
+          <Image
+            src="/images/lp/termica-hero.jpg"
+            alt="Câmara fria com circulação de ar entre os paletes"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)]/90 via-[var(--slate-900)]/70 to-[var(--slate-900)]/85" />
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -362,7 +376,7 @@ export default function QualificacaoTermicaPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex justify-center mb-12"
+              className="flex flex-col items-center gap-4 mb-12"
             >
               <motion.a
                 href={waLink("Quero solicitar um Diagnóstico Técnico de Qualificação Térmica")}
@@ -375,6 +389,7 @@ export default function QualificacaoTermicaPage() {
                 <ArrowRight size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+              <CtaReassurance />
             </motion.div>
 
             <motion.div
@@ -411,9 +426,14 @@ export default function QualificacaoTermicaPage() {
         </motion.div>
       </section>
 
+      <TrustBar />
+
+      <ClientLogos />
+
       {/* 2. Seção de Empatia Técnica */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="corredor-frio.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -454,9 +474,22 @@ export default function QualificacaoTermicaPage() {
         </div>
       </section>
 
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="TERMICA"
+        title="Qual qualificação térmica você precisa?"
+        subtitle="Responda 2 perguntas e um engenheiro da AMG já recebe o seu contexto pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de Qualificação Térmica."
+        questions={[
+            { label: "Ambiente", options: ["Câmara fria (2 a 8 °C)", "Congelados (abaixo de 0 °C)", "Armazém climatizado (15 a 25 °C)", "Veículo refrigerado"] },
+            { label: "Motivo", options: ["Auditoria ANVISA ou cliente", "Estudo vencido ou antigo", "Novo ambiente ou reforma", "Certificação ISO ou BPA"] }
+        ]}
+      />
+
       {/* 3. Muito além da medição de temperatura */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="cd-estantes.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -731,6 +764,17 @@ export default function QualificacaoTermicaPage() {
         </div>
       </section>
 
+      {/* Faixa de imagem */}
+      <ImageBand
+        src="caminhao-refrigerado.jpg"
+        alt="Caminhão refrigerado em doca de carga"
+        eyebrow="Cadeia do frio"
+        title="Da câmara fria ao caminhão, cada grau documentado."
+        text="Mapeamento térmico com sensores calibrados e relatório pronto para auditoria."
+        ctaLabel="Solicitar qualificação térmica"
+        ctaHref={waLink("Quero solicitar uma qualificação térmica")}
+      />
+
       {/* 5. O Diferencial AMG */}
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -773,8 +817,9 @@ export default function QualificacaoTermicaPage() {
       </section>
 
       {/* 6. Por dentro do Relatório AMG */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="laboratorio.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -812,8 +857,9 @@ export default function QualificacaoTermicaPage() {
       </section>
 
       {/* 7. Nossa Metodologia */}
-      <section className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="corredor-frio.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -884,6 +930,16 @@ export default function QualificacaoTermicaPage() {
               Segmentos Atendidos
             </h2>
           </motion.div>
+
+          <PhotoMosaic
+            className="mb-12"
+            items={[
+              {src: "farmaceutica.jpg", alt: "Profissional em laboratório farmacêutico", label: "Indústria farmacêutica"},
+              {src: "congelados.jpg", alt: "Produtos congelados armazenados", label: "Alimentícia e congelados"},
+              {src: "cd-estantes.jpg", alt: "Centro de distribuição com estantes", label: "Centros de distribuição"},
+              {src: "laboratorio.jpg", alt: "Prateleiras de laboratório", label: "Laboratórios e pesquisa"}
+            ]}
+          />
 
           <div className="flex flex-wrap justify-center gap-3">
             {segments.map((segment, index) => (
@@ -964,8 +1020,9 @@ export default function QualificacaoTermicaPage() {
       </section>
 
       {/* 10. Processo de Atendimento */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="congelados.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1005,8 +1062,11 @@ export default function QualificacaoTermicaPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero solicitar uma qualificação térmica", "TERMICA")} ctaLabel="Solicitar qualificação térmica" />
+
       {/* 11. FAQ */}
-      <section className="py-24 bg-slate-900 relative">
+      <section className="overflow-hidden py-24 bg-slate-900 relative">
+        <SectionBg src="corredor-frio.jpg" tone="dark" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(240,196,45,0.05),transparent_50%)]" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -1087,8 +1147,18 @@ export default function QualificacaoTermicaPage() {
         </div>
       </section>
 
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="TERMICA"
+        assunto="Qualificação térmica"
+        title="Chegue na próxima auditoria com o estudo térmico em dia."
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para planejar o estudo."
+        bullets={["Sensores calibrados RBC/Inmetro", "Relatório técnico pronto para auditoria", "Suporte depois da entrega"]}
+      />
+
       {/* 12. CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
+        <SectionBg src="cd-estantes.jpg" tone="brand" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
@@ -1119,6 +1189,9 @@ export default function QualificacaoTermicaPage() {
                 <MessageCircle size={20} />
                 Solicitar Diagnóstico Técnico
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6 flex items-center justify-center gap-2">
               <MapPin size={14} />

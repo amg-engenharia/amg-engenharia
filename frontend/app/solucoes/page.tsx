@@ -568,7 +568,7 @@ export default function SolucoesPage() {
               Ainda tem dúvidas? Fale diretamente com nossos especialistas
             </p>
             <motion.a
-              href="https://api.whatsapp.com/send?phone=554799700333&text=Olá!%20Tenho%20dúvidas%20sobre%20as%20soluções%20da%20AMG"
+              href="https://api.whatsapp.com/send?phone=554799700333&text=Olá!%20Tenho%20dúvidas%20sobre%20as%20soluções%20da%20AMG%20(ref.%20SITE)"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.03, y: -2 }}
@@ -605,7 +605,7 @@ export default function SolucoesPage() {
               indústria.
             </p>
             <motion.a
-              href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20conhecer%20mais%20sobre%20as%20soluções%20de%20engenharia%20da%20AMG"
+              href="https://api.whatsapp.com/send?phone=554799700333&text=Gostaria%20de%20conhecer%20mais%20sobre%20as%20soluções%20de%20engenharia%20da%20AMG%20(ref.%20SITE)"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.03, y: -2 }}

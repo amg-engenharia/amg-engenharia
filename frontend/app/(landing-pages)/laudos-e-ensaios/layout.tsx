@@ -45,20 +45,20 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://amgsolucoes.com.br/laudos-e-ensaios",
+    canonical: "https://www.amgengenharia.eng.br/laudos-e-ensaios",
   },
   openGraph: {
     title:
       "Ensaios, Laudos e Comissionamento de Sistemas Preventivos Contra Incêndio | AMG",
     description:
       "A AMG realiza ensaios técnicos, laudos, inspeções, testes de desempenho e comissionamento de sistemas preventivos contra incêndio, com suporte técnico até a regularização da edificação.",
-    url: "https://amgsolucoes.com.br/laudos-e-ensaios",
+    url: "https://www.amgengenharia.eng.br/laudos-e-ensaios",
     siteName: "AMG Soluções em Engenharia",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "https://amgsolucoes.com.br/og-image-laudos.jpg",
+        url: "https://www.amgengenharia.eng.br/og-image-laudos.jpg",
         width: 1200,
         height: 630,
         alt: "AMG Soluções em Engenharia - Ensaios e Laudos de Sistemas Preventivos Contra Incêndio",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       "Ensaios, Laudos e Comissionamento de Sistemas Preventivos Contra Incêndio | AMG",
     description:
       "Engenharia consultiva em ensaios, laudos e comissionamento de sistemas preventivos. Diagnóstico completo até a regularização.",
-    images: ["https://amgsolucoes.com.br/og-image-laudos.jpg"],
+    images: ["https://www.amgengenharia.eng.br/og-image-laudos.jpg"],
   },
   verification: {
     google: "seu-codigo-verificacao-google",
@@ -99,16 +99,17 @@ export default function LaudosEEnsaiosLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            "@id": "https://amgsolucoes.com.br/laudos-e-ensaios",
+            "@id": "https://www.amgengenharia.eng.br/laudos-e-ensaios",
             name: "AMG Soluções em Engenharia - Ensaios e Laudos de Sistemas Preventivos",
             description:
               "Engenharia consultiva especializada em ensaios técnicos, laudos, inspeções, testes de desempenho e comissionamento de sistemas preventivos contra incêndio.",
-            url: "https://amgsolucoes.com.br/laudos-e-ensaios",
+            url: "https://www.amgengenharia.eng.br/laudos-e-ensaios",
             telephone: "+554799700333",
             email: "amg@amgengenharia.eng.br",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Av. Martin Luther, 111 – Sala 405",
+              streetAddress: "Av. Martin Luther, 111 – Sala 405 – Victor Konder",
+              postalCode: "89030-012",
               addressCountry: "BR",
               addressRegion: "SC",
               addressLocality: "Blumenau",
@@ -118,8 +119,8 @@ export default function LaudosEEnsaiosLayout({
               latitude: "-26.9194",
               longitude: "-49.0661",
             },
-            image: "https://amgsolucoes.com.br/logo-amg.svg",
-            logo: "https://amgsolucoes.com.br/logo-amg.svg",
+            image: "https://www.amgengenharia.eng.br/logo-amg.svg",
+            logo: "https://www.amgengenharia.eng.br/logo-amg.svg",
             priceRange: "$$$",
             openingHoursSpecification: [
               {
@@ -197,7 +198,7 @@ export default function LaudosEEnsaiosLayout({
               "@type": "LocalBusiness",
               name: "AMG Soluções em Engenharia",
               telephone: "+554799700333",
-              url: "https://amgsolucoes.com.br",
+              url: "https://www.amgengenharia.eng.br",
             },
             areaServed: {
               "@type": "GeoCircle",
@@ -361,25 +362,25 @@ export default function LaudosEEnsaiosLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "@id": "https://amgsolucoes.com.br/laudos-e-ensaios#webpage",
-            url: "https://amgsolucoes.com.br/laudos-e-ensaios",
+            "@id": "https://www.amgengenharia.eng.br/laudos-e-ensaios#webpage",
+            url: "https://www.amgengenharia.eng.br/laudos-e-ensaios",
             name: "Ensaios, Laudos e Comissionamento de Sistemas Preventivos Contra Incêndio | AMG",
             isPartOf: {
-              "@id": "https://amgsolucoes.com.br/#website",
+              "@id": "https://www.amgengenharia.eng.br/#website",
             },
             about: {
-              "@id": "https://amgsolucoes.com.br/#organization",
+              "@id": "https://www.amgengenharia.eng.br/#organization",
             },
             description:
               "Engenharia consultiva em ensaios técnicos, laudos, inspeções e comissionamento de sistemas preventivos contra incêndio, com suporte até a regularização.",
             breadcrumb: {
-              "@id": "https://amgsolucoes.com.br/laudos-e-ensaios#breadcrumb",
+              "@id": "https://www.amgengenharia.eng.br/laudos-e-ensaios#breadcrumb",
             },
             inLanguage: "pt-BR",
             potentialAction: [
               {
                 "@type": "ReadAction",
-                target: ["https://amgsolucoes.com.br/laudos-e-ensaios"],
+                target: ["https://www.amgengenharia.eng.br/laudos-e-ensaios"],
               },
             ],
           }),
@@ -398,13 +399,13 @@ export default function LaudosEEnsaiosLayout({
                 "@type": "ListItem",
                 position: 1,
                 name: "Home",
-                item: "https://amgsolucoes.com.br",
+                item: "https://www.amgengenharia.eng.br",
               },
               {
                 "@type": "ListItem",
                 position: 2,
                 name: "Ensaios e Laudos de Sistemas Preventivos",
-                item: "https://amgsolucoes.com.br/laudos-e-ensaios",
+                item: "https://www.amgengenharia.eng.br/laudos-e-ensaios",
               },
             ],
           }),

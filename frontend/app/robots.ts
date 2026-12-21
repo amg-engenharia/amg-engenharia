@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://amgsolucoes.com.br/sitemap.xml",
-    host: "https://amgsolucoes.com.br",
+    sitemap: "https://www.amgengenharia.eng.br/sitemap.xml",
+    host: "https://www.amgengenharia.eng.br",
   };
 }

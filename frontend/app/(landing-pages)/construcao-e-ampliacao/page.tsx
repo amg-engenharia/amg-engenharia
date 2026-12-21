@@ -1,5 +1,10 @@
 "use client";
 
+import Image from "next/image";
+import { SectionBg, ImageBand, PhotoMosaic } from "@/app/components/lp/Visuals";
+import { LeadFormSection } from "@/app/components/lp/LeadForm";
+import { ClientLogos } from "@/app/components/lp/ClientLogos";
+import { TrustBar, QuickDiagnosis, Commitments, FloatingWhatsApp, CtaReassurance, whatsappHref } from "@/app/components/lp/Conversion";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
@@ -45,7 +50,7 @@ const WHATSAPP_NUMBER = "554799700333";
 
 function waLink(text: string) {
   return `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(
-    text
+    `${text} (ref. GALPAO)`
   )}`;
 }
 
@@ -338,12 +343,21 @@ export default function ConstrucaoEAmpliacaoPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-white)]">
+      <FloatingWhatsApp href={whatsappHref("Olá! Vim pela página de Construção e Ampliação e quero falar com um engenheiro", "GALPAO")} />
       <StickyCTA />
 
       {/* 1. Hero */}
       <section className="relative min-h-screen flex items-center overflow-hidden bg-[var(--slate-900)]">
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)] via-[var(--slate-800)] to-[var(--slate-900)]" />
+          <Image
+            src="/images/lp/construcao-hero.jpg"
+            alt="Estrutura metálica de galpão em construção"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--slate-900)]/90 via-[var(--slate-900)]/70 to-[var(--slate-900)]/85" />
           <motion.div
             animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -412,7 +426,7 @@ export default function ConstrucaoEAmpliacaoPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex justify-center mb-12"
+              className="flex flex-col items-center gap-4 mb-12"
             >
               <motion.a
                 href={waLink("Quero solicitar um Estudo de Viabilidade")}
@@ -425,6 +439,7 @@ export default function ConstrucaoEAmpliacaoPage() {
                 <ArrowRight size={20} />
                 Solicitar Estudo de Viabilidade
               </motion.a>
+              <CtaReassurance />
             </motion.div>
 
             <motion.div
@@ -461,9 +476,14 @@ export default function ConstrucaoEAmpliacaoPage() {
         </motion.div>
       </section>
 
+      <TrustBar />
+
+      <ClientLogos />
+
       {/* 2. O maior erro */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="plantas.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -537,9 +557,22 @@ export default function ConstrucaoEAmpliacaoPage() {
         </div>
       </section>
 
+      {/* Diagnóstico rápido */}
+      <QuickDiagnosis
+        refCode="GALPAO"
+        title="Em que fase está o seu empreendimento?"
+        subtitle="Responda 2 perguntas e receba a orientação de um engenheiro da AMG pelo WhatsApp."
+        intro="Olá! Fiz o diagnóstico rápido na página de Construção e Ampliação."
+        questions={[
+            { label: "Fase do projeto", options: ["Tenho o terreno, ainda sem projeto", "Tenho projeto, preciso executar", "Quero ampliar um galpão existente", "Estou avaliando a viabilidade"] },
+            { label: "Área aproximada", options: ["Até 1.000 m²", "1.000 a 5.000 m²", "5.000 a 20.000 m²", "Acima de 20.000 m²"] }
+        ]}
+      />
+
       {/* 3. A AMG resolve todo o empreendimento */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="vigas-aco.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -832,9 +865,21 @@ export default function ConstrucaoEAmpliacaoPage() {
         </div>
       </section>
 
+      {/* Faixa de imagem */}
+      <ImageBand
+        src="soldador-viga.jpg"
+        alt="Soldador trabalhando em viga de estrutura metálica"
+        eyebrow="Turn Key"
+        title="Do terreno à entrega das chaves, com uma só equipe responsável."
+        text="Projeto, aprovação, execução e gestão integrados para o seu galpão ficar pronto no prazo e no orçamento."
+        ctaLabel="Solicitar estudo de viabilidade"
+        ctaHref={waLink("Quero solicitar um estudo de viabilidade")}
+      />
+
       {/* 5. O que entregamos além da estrutura */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="galpao-vazio.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -867,8 +912,9 @@ export default function ConstrucaoEAmpliacaoPage() {
       </section>
 
       {/* 6. Engenharia para crescer */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="estrutura-cobertura.jpg" tone="light" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -909,8 +955,9 @@ export default function ConstrucaoEAmpliacaoPage() {
       </section>
 
       {/* 7. AMG vs fabricante de pré-moldados */}
-      <section className="py-24 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-900">
+        <SectionBg src="estrutura-metalica.jpg" tone="dark" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -965,8 +1012,9 @@ export default function ConstrucaoEAmpliacaoPage() {
       </section>
 
       {/* 8. Metodologia */}
-      <section className="py-24 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-white">
+        <SectionBg src="planta-azul.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1038,6 +1086,16 @@ export default function ConstrucaoEAmpliacaoPage() {
             </h2>
           </motion.div>
 
+          <PhotoMosaic
+            className="mb-12"
+            items={[
+              {src: "centro-logistico.jpg", alt: "Corredor de centro logístico com estantes altas", label: "Centros logísticos"},
+              {src: "industria.jpg", alt: "Linha de produção em indústria", label: "Indústrias"},
+              {src: "transportadora.jpg", alt: "Pátio de transportadora com caminhões", label: "Transportadoras"},
+              {src: "empilhadeira.jpg", alt: "Empilhadeira em centro de distribuição", label: "Centros de distribuição"}
+            ]}
+          />
+
           <div className="flex flex-wrap justify-center gap-3">
             {segments.map((segment, index) => (
               <motion.span
@@ -1054,6 +1112,18 @@ export default function ConstrucaoEAmpliacaoPage() {
           </div>
         </div>
       </section>
+
+      {/* Faixa de imagem */}
+      <ImageBand
+        src="engenheiro-projeto.jpg"
+        alt="Engenheiro revisando projeto no canteiro de obras"
+        position="center 30%"
+        eyebrow="Engenharia consultiva"
+        title="Seu galpão começa no projeto certo."
+        text="Antes do primeiro pilar, analisamos terreno, normas, fluxo logístico e expansão futura."
+        ctaLabel="Conversar sobre meu projeto"
+        ctaHref={waLink("Quero conversar sobre o projeto do meu galpão")}
+      />
 
       {/* 10. Autoridade Técnica */}
       <section className="py-24 bg-white">
@@ -1120,8 +1190,9 @@ export default function ConstrucaoEAmpliacaoPage() {
       </section>
 
       {/* 11. Processo de Atendimento */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="overflow-hidden relative py-24 bg-slate-50">
+        <SectionBg src="centro-logistico.jpg" tone="light" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1156,8 +1227,11 @@ export default function ConstrucaoEAmpliacaoPage() {
         </div>
       </section>
 
+      <Commitments ctaHref={whatsappHref("Quero conversar sobre o meu empreendimento", "GALPAO")} ctaLabel="Conversar sobre o meu projeto" />
+
       {/* 12. FAQ */}
-      <section className="py-24 bg-slate-900 relative">
+      <section className="overflow-hidden py-24 bg-slate-900 relative">
+        <SectionBg src="estrutura-cobertura.jpg" tone="dark" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(240,196,45,0.05),transparent_50%)]" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -1238,8 +1312,18 @@ export default function ConstrucaoEAmpliacaoPage() {
         </div>
       </section>
 
+      {/* Formulário de contato */}
+      <LeadFormSection
+        refCode="GALPAO"
+        assunto="Construção e ampliação"
+        title="Vamos avaliar a viabilidade do seu empreendimento?"
+        text="Deixe seus dados e um engenheiro da AMG entra em contato para entender o seu projeto."
+        bullets={["Análise de terreno, normas e expansão futura", "Uma só engenharia do projeto à entrega das chaves", "Proposta com escopo, prazo e preço por escrito"]}
+      />
+
       {/* 13. CTA Final */}
       <section className="py-24 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/80 relative overflow-hidden">
+        <SectionBg src="vigas-aco.jpg" tone="brand" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
@@ -1273,6 +1357,9 @@ export default function ConstrucaoEAmpliacaoPage() {
                 <MessageCircle size={20} />
                 Solicitar Estudo de Viabilidade
               </motion.a>
+            </div>
+            <div className="mt-5">
+              <CtaReassurance dark={false} />
             </div>
             <p className="text-[var(--slate-900)]/60 text-sm mt-6 flex items-center justify-center gap-2">
               <MapPin size={14} />

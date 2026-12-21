@@ -44,20 +44,20 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://amgsolucoes.com.br/ppci",
+    canonical: "https://www.amgengenharia.eng.br/ppci",
   },
   openGraph: {
     title:
       "Projeto e Regularização de PPCI / Sistema Preventivo Contra Incêndio | AMG",
     description:
       "A AMG conduz todo o processo do Sistema Preventivo Contra Incêndio: diagnóstico, projeto, execução, adequações, testes, laudos e aprovação junto ao Corpo de Bombeiros Militar.",
-    url: "https://amgsolucoes.com.br/ppci",
+    url: "https://www.amgengenharia.eng.br/ppci",
     siteName: "AMG Soluções em Engenharia",
     locale: "pt_BR",
     type: "website",
     images: [
       {
-        url: "https://amgsolucoes.com.br/og-image-ppci.jpg",
+        url: "https://www.amgengenharia.eng.br/og-image-ppci.jpg",
         width: 1200,
         height: 630,
         alt: "AMG Soluções em Engenharia - Sistema Preventivo Contra Incêndio (PPCI)",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
       "Projeto e Regularização de PPCI / Sistema Preventivo Contra Incêndio | AMG",
     description:
       "Engenharia especializada em PPCI: do diagnóstico técnico à aprovação junto ao Corpo de Bombeiros Militar.",
-    images: ["https://amgsolucoes.com.br/og-image-ppci.jpg"],
+    images: ["https://www.amgengenharia.eng.br/og-image-ppci.jpg"],
   },
   verification: {
     google: "seu-codigo-verificacao-google",
@@ -98,16 +98,17 @@ export default function PpciLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            "@id": "https://amgsolucoes.com.br/ppci",
+            "@id": "https://www.amgengenharia.eng.br/ppci",
             name: "AMG Soluções em Engenharia - Sistema Preventivo Contra Incêndio",
             description:
               "Engenharia especializada em projeto, execução, adequação e regularização de Sistema Preventivo Contra Incêndio (SPCI/PPCI) junto ao Corpo de Bombeiros Militar.",
-            url: "https://amgsolucoes.com.br/ppci",
+            url: "https://www.amgengenharia.eng.br/ppci",
             telephone: "+554799700333",
             email: "amg@amgengenharia.eng.br",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Av. Martin Luther, 111 – Sala 405",
+              streetAddress: "Av. Martin Luther, 111 – Sala 405 – Victor Konder",
+              postalCode: "89030-012",
               addressCountry: "BR",
               addressRegion: "SC",
               addressLocality: "Blumenau",
@@ -117,8 +118,8 @@ export default function PpciLayout({
               latitude: "-26.9194",
               longitude: "-49.0661",
             },
-            image: "https://amgsolucoes.com.br/logo-amg.svg",
-            logo: "https://amgsolucoes.com.br/logo-amg.svg",
+            image: "https://www.amgengenharia.eng.br/logo-amg.svg",
+            logo: "https://www.amgengenharia.eng.br/logo-amg.svg",
             priceRange: "$$$",
             openingHoursSpecification: [
               {
@@ -195,7 +196,7 @@ export default function PpciLayout({
               "@type": "LocalBusiness",
               name: "AMG Soluções em Engenharia",
               telephone: "+554799700333",
-              url: "https://amgsolucoes.com.br",
+              url: "https://www.amgengenharia.eng.br",
             },
             areaServed: {
               "@type": "GeoCircle",
@@ -359,25 +360,25 @@ export default function PpciLayout({
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "@id": "https://amgsolucoes.com.br/ppci#webpage",
-            url: "https://amgsolucoes.com.br/ppci",
+            "@id": "https://www.amgengenharia.eng.br/ppci#webpage",
+            url: "https://www.amgengenharia.eng.br/ppci",
             name: "Projeto e Regularização de PPCI / Sistema Preventivo Contra Incêndio | AMG",
             isPartOf: {
-              "@id": "https://amgsolucoes.com.br/#website",
+              "@id": "https://www.amgengenharia.eng.br/#website",
             },
             about: {
-              "@id": "https://amgsolucoes.com.br/#organization",
+              "@id": "https://www.amgengenharia.eng.br/#organization",
             },
             description:
               "Engenharia especializada em Sistema Preventivo Contra Incêndio: projeto, execução, adequações, laudos e regularização junto ao Corpo de Bombeiros Militar.",
             breadcrumb: {
-              "@id": "https://amgsolucoes.com.br/ppci#breadcrumb",
+              "@id": "https://www.amgengenharia.eng.br/ppci#breadcrumb",
             },
             inLanguage: "pt-BR",
             potentialAction: [
               {
                 "@type": "ReadAction",
-                target: ["https://amgsolucoes.com.br/ppci"],
+                target: ["https://www.amgengenharia.eng.br/ppci"],
               },
             ],
           }),
@@ -396,13 +397,13 @@ export default function PpciLayout({
                 "@type": "ListItem",
                 position: 1,
                 name: "Home",
-                item: "https://amgsolucoes.com.br",
+                item: "https://www.amgengenharia.eng.br",
               },
               {
                 "@type": "ListItem",
                 position: 2,
                 name: "Sistema Preventivo Contra Incêndio (PPCI)",
-                item: "https://amgsolucoes.com.br/ppci",
+                item: "https://www.amgengenharia.eng.br/ppci",
               },
             ],
           }),
