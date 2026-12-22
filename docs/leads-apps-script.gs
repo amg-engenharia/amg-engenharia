@@ -49,7 +49,7 @@ function doPost(e) {
         'E-mail: ' + (dados.email || ''),
         'Assunto: ' + (dados.assunto || ''),
         'Mensagem: ' + (dados.mensagem || ''), '',
-        'Origem: ' + [dados.utm_source, dados.utm_campaign].filter(String).join(' / '),
+        'Origem: ' + ([dados.utm_source, dados.utm_medium, dados.utm_campaign].filter(String).join(' / ') || 'não identificada'),
         '', 'Planilha: ' + planilha.getUrl()
       ].join('\n');
       var opcoes = {
