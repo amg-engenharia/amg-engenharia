@@ -1,384 +1,252 @@
-"use client";
-
-import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { motion } from "motion/react";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Clock,
-  ArrowRight,
-  TrendingUp,
-  Wallet,
-  Settings,
-  ChevronRight,
-} from "lucide-react";
+import { CheckCircle2, ShieldCheck, Factory, Truck, Snowflake, Building2 } from "lucide-react";
 import Menu from "./components/Menu";
 import Footer from "./components/Footer";
+import { ClientLogos } from "./components/lp/ClientLogos";
+import { Commitments, CtaReassurance, FloatingWhatsApp } from "./components/lp/Conversion";
+import { LeadForm } from "./components/lp/LeadForm";
+import {
+  ContactList,
+  FinalCta,
+  NumbersStrip,
+  PrimaryButton,
+  ProcessSteps,
+  SecondaryButton,
+  SectionHeading,
+  ServiceCards,
+  SITE_REF,
+  siteWhatsapp,
+} from "./components/site/Institutional";
 
-const stats = [
-  {
-    value: "22,3%",
-    label: "Economia na construção",
-    description:
-      "Através da análise dimensional e redirecionamento de recursos",
-    icon: Wallet,
+export const metadata: Metadata = {
+  title: {
+    absolute: "AMG Soluções em Engenharia | Galpões, infraestrutura industrial e PPCI em SC",
   },
-  {
-    value: "6,9%",
-    label: "Eficiência operacional",
-    description:
-      "Proporcionado pela organização de fluxo e redução operacional",
-    icon: Settings,
-  },
-  {
-    value: "4,0%",
-    label: "Crescimento de mercado",
-    description: "Crescimento empresarial contínuo preparado para sua empresa",
-    icon: TrendingUp,
-  },
-];
+  description:
+    "Engenharia civil industrial em Blumenau (SC): construção e ampliação de galpões, infraestrutura industrial, PPCI, laudos e ensaios técnicos e qualificação térmica. Mais de 150 empresas atendidas, ART em todos os serviços.",
+  alternates: { canonical: "/" },
+};
 
-const contactButtons = [
+const SEGMENTS = [
   {
-    label: "Engenharia",
-    text: "Gostaria de solicitar apoio à equipe de Engenharia da AMG.",
+    icon: Factory,
+    title: "Indústrias",
+    text: "Metalúrgicas, têxteis, químicas, alimentícias e demais segmentos industriais.",
+    image: "industria.jpg",
   },
   {
-    label: "Orçamento",
-    text: "Gostaria de solicitar um orçamento.",
+    icon: Truck,
+    title: "Logística e transportes",
+    text: "Transportadoras, centros de distribuição e operadores logísticos.",
+    image: "centro-logistico.jpg",
   },
   {
-    label: "Suporte Técnico",
-    text: "Gostaria de solicitar suporte técnico à AMG",
+    icon: Snowflake,
+    title: "Armazéns e cadeia do frio",
+    text: "Armazéns de medicamentos, alimentos, câmaras frias e veículos refrigerados.",
+    image: "farmaceutica.jpg",
   },
-];
-
-const quickLinks = [
-  { href: "/", label: "Início" },
-  { href: "/a-amg", label: "A AMG" },
-  { href: "/especialidades", label: "Especialidades" },
-  { href: "/solucoes", label: "Soluções Inteligentes" },
-  { href: "/politica-de-privacidade", label: "Política de privacidade" },
-  { href: "/termos-de-uso", label: "Termos de uso" },
+  {
+    icon: Building2,
+    title: "Investidores e comércio",
+    text: "Galpões para locação (BTS), centros comerciais e edificações de uso coletivo.",
+    image: "galpao-vazio.jpg",
+  },
 ];
 
 export default function Home() {
-  const whatsappUrl = (text: string) =>
-    `https://api.whatsapp.com/send?phone=554799700333&text=${encodeURIComponent(`${text} (ref. SITE)`)}`;
+  const wa = siteWhatsapp("Olá! Vim pelo site e gostaria de falar com um engenheiro da AMG.");
 
   return (
-    <div className="min-h-screen bg-[var(--bg-white)]">
-      {/* Menu Component */}
+    <div className="min-h-screen bg-white">
       <Menu />
 
-      {/* Hero Section */}
-      <section className="relative bg-[var(--slate-900)] text-[var(--text-white)] overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,_var(--brand-primary-light)_0%,_transparent_50%)]" />
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 relative">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-slate-950 text-white">
+        <Image
+          src="/images/lp/construcao-hero.jpg"
+          alt="Estrutura metálica de galpão industrial em construção"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-900/20" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-36">
           <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6"
-              style={{
-                backgroundColor: "var(--brand-primary-light)",
-                border: "1px solid var(--brand-primary-border)",
-              }}
-            >
-              <span
-                className="w-2 h-2 rounded-full animate-pulse"
-                style={{ backgroundColor: "var(--brand-primary)" }}
-              />
-              <span
-                className="text-sm font-medium"
-                style={{ color: "var(--brand-primary)" }}
-              >
-                Excelência em Engenharia Industrial
+            <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6 bg-[var(--brand-primary)]/10 border border-[var(--brand-primary)]/30">
+              <ShieldCheck size={16} className="text-[var(--brand-primary)]" />
+              <span className="text-sm font-medium text-[var(--brand-primary)]">
+                Engenharia civil industrial em Santa Catarina
               </span>
-            </motion.div>
-            <motion.h1
-              className="text-4xl lg:text-6xl font-bold leading-tight mb-6"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              Soluções Inteligentes para
-              <span style={{ color: "var(--brand-primary)" }}>
-                {" "}
-                Construção Civil
-              </span>
-            </motion.h1>
-            <motion.p
-              className="text-lg lg:text-xl text-[var(--slate-400)] mb-8 max-w-2xl"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.2,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              Bem-vindo à AMG Soluções em Engenharia, onde a inovação encontra a
-              excelência na construção civil industrial. Transformamos desafios
-              em conquistas, oferecendo soluções especializadas que impulsionam
-              o crescimento e a eficiência dos seus projetos.
-            </motion.p>
-            <motion.div
-              className="flex flex-wrap gap-4"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.3,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <motion.a
-                href={whatsappUrl("Gostaria de solicitar um orçamento")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-lg"
-                style={{
-                  backgroundColor: "var(--brand-primary)",
-                  color: "var(--text-primary)",
-                }}
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.2 }}
-              >
-                Solicitar Orçamento
-                <ArrowRight size={18} />
-              </motion.a>
-              <motion.div
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.2 }}
-              >
-                <Link
-                  href="/especialidades"
-                  className="inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-lg border border-[var(--border-light)] bg-[var(--bg-white)]/10 hover:bg-[var(--bg-white)]/20 text-[var(--text-white)] transition-colors"
-                >
-                  Nossas Especialidades
-                </Link>
-              </motion.div>
-            </motion.div>
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+              O seu galpão construído, ampliado e regularizado
+              <span className="text-[var(--brand-primary)]"> por uma só engenharia.</span>
+            </h1>
+            <p className="mt-6 text-lg lg:text-xl text-white/80 max-w-2xl">
+              A AMG projeta, constrói e mantém em dia galpões, indústrias e armazéns. Do projeto ao alvará,
+              do PPCI à qualificação térmica, com um engenheiro responsável do início ao fim.
+            </p>
+            <ul className="mt-8 grid sm:grid-cols-2 gap-3 text-white/90">
+              {[
+                "Mais de 150 empresas atendidas",
+                "ART em todos os serviços",
+                "Proposta com escopo, prazo e preço",
+                "Retorno em até 1 dia útil",
+              ].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <CheckCircle2 size={18} className="text-[var(--brand-primary)]" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <PrimaryButton href={wa}>Falar com um engenheiro</PrimaryButton>
+              <SecondaryButton href="/especialidades">Conhecer os serviços</SecondaryButton>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-20 bg-[var(--slate-50)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span
-              className="font-semibold text-sm uppercase tracking-wider"
-              style={{ color: "var(--brand-primary)" }}
-            >
-              Nossos Números
-            </span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mt-2 mb-4">
-              Comprometimento total com o seu crescimento econômico
-            </h2>
-            <p className="text-[var(--text-secondary)] max-w-2xl mx-auto">
-              Projetamos visando sempre a sua economia e crescimento! Soluções
-              inovadoras capazes de alavancar rapidamente a economia empresarial
-              dos nossos clientes.
-            </p>
-          </motion.div>
+      <NumbersStrip />
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                className="bg-[var(--bg-white)] rounded-2xl p-8 shadow-sm border border-[var(--border-muted)] hover:shadow-md transition-shadow"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ y: -4 }}
+      {/* Serviços */}
+      <section className="py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="O que fazemos"
+            title="Tudo o que a estrutura da sua empresa precisa, em um só lugar"
+            text="Em vez de contratar um projetista, um construtor e um consultor de incêndio separados, você fala com uma equipe que cuida de tudo e responde pelo resultado."
+          />
+          <ServiceCards />
+        </div>
+      </section>
+
+      {/* Faixa de imagem */}
+      <section className="relative overflow-hidden bg-slate-900">
+        <Image
+          src="/images/lp/bg/estrutura-metalica.jpg"
+          alt="Estrutura metálica de cobertura vista de baixo"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-900/80 to-slate-900/30" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-widest text-[var(--brand-primary)]">
+              Por que isso importa
+            </span>
+            <h2 className="mt-3 text-3xl md:text-5xl font-bold text-white leading-tight">
+              Obra parada, alvará vencido e vistoria reprovada custam caro.
+            </h2>
+            <p className="mt-5 text-lg text-white/80">
+              Planejamos cada etapa para que a sua operação continue funcionando, os prazos sejam cumpridos e a
+              documentação saia certa na primeira vez.
+            </p>
+          </div>
+          <ul className="space-y-4">
+            {[
+              ["Projetos compatibilizados em BIM", "Interferências resolvidas no projeto, não no canteiro."],
+              ["Aprovação acompanhada", "Prefeitura e Corpo de Bombeiros com quem conhece o processo."],
+              ["Obra sem parar a operação", "Etapas planejadas em torno da rotina da sua empresa."],
+            ].map(([t, d]) => (
+              <li key={t} className="rounded-2xl bg-white/5 border border-white/10 p-5 backdrop-blur-sm">
+                <p className="font-bold text-white">{t}</p>
+                <p className="text-white/70 text-sm mt-1">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Segmentos */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Para quem trabalhamos"
+            title="Engenharia para quem não pode parar"
+            text="Atendemos exclusivamente empresas: indústrias, operações logísticas e investidores, principalmente no Vale do Itajaí e na Grande Florianópolis."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {SEGMENTS.map((s) => (
+              <figure
+                key={s.title}
+                className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-slate-900 shadow-md"
               >
-                <div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center mb-6"
-                  style={{ backgroundColor: "var(--brand-primary-light)" }}
-                >
-                  <stat.icon
-                    style={{ color: "var(--brand-primary)" }}
-                    size={28}
-                  />
-                </div>
-                <div className="text-4xl font-bold text-[var(--text-primary)] mb-2">
-                  {stat.value}
-                </div>
-                <h3 className="text-lg font-semibold text-[var(--slate-800)] mb-2">
-                  {stat.label}
-                </h3>
-                <p className="text-[var(--text-secondary)] text-sm">
-                  {stat.description}
-                </p>
-              </motion.div>
+                <Image
+                  src={`/images/lp/bg/${s.image}`}
+                  alt={s.title}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/30 to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-6 text-white">
+                  <s.icon size={26} className="text-[var(--brand-primary)] mb-3" />
+                  <p className="text-lg font-bold">{s.title}</p>
+                  <p className="text-sm text-white/75 mt-1">{s.text}</p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-20 bg-[var(--bg-white)]">
+      {/* Como trabalhamos */}
+      <section className="py-24 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <span
-                className="font-semibold text-sm uppercase tracking-wider"
-                style={{ color: "var(--brand-primary)" }}
-              >
-                Entre em Contato
-              </span>
-              <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mt-2 mb-6">
-                Contate nossa equipe
-              </h2>
-              <p className="text-[var(--text-secondary)] mb-8">
-                Estamos prontos para atender suas necessidades. Escolha o canal
-                mais adequado e fale diretamente com nossa equipe especializada.
-              </p>
-
-              <div className="space-y-4">
-                {contactButtons.map((button, index) => (
-                  <motion.a
-                    key={index}
-                    href={whatsappUrl(button.text)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between bg-[var(--slate-50)] border border-[var(--border-light)] rounded-xl p-4 transition-all group hover:border-[var(--brand-primary)]"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: index * 0.1,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    whileHover={{ x: 4 }}
-                  >
-                    <span className="font-semibold text-[var(--slate-800)] group-hover:text-[var(--text-primary)]">
-                      {button.label}
-                    </span>
-                    <ChevronRight
-                      className="text-[var(--slate-400)] group-hover:text-[var(--brand-primary)]"
-                      size={20}
-                    />
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="bg-[var(--slate-900)] rounded-2xl p-8 text-[var(--text-white)]"
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.6,
-                delay: 0.2,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <h3 className="text-xl font-semibold mb-6">
-                Informações de Contato
-              </h3>
-
-              <div className="space-y-6">
-                {[
-                  {
-                    icon: MapPin,
-                    label: "Localização",
-                    value:
-                      "Avenida Martin Luther, 111 – Sala 405\nBlumenau – Santa Catarina",
-                    href: null,
-                  },
-                  {
-                    icon: Clock,
-                    label: "Expediente",
-                    value: "Segunda a Sexta-feira\n08:00 às 18:00",
-                    href: null,
-                  },
-                  {
-                    icon: Phone,
-                    label: "Telefone",
-                    value: "(47) 9 9970-0333",
-                    href: "tel:+554799700333",
-                  },
-                  {
-                    icon: Mail,
-                    label: "E-mail",
-                    value: "amg@amgengenharia.eng.br",
-                    href: "mailto:amg@amgengenharia.eng.br",
-                  },
-                ].map((item, index) => (
-                  <motion.div
-                    key={index}
-                    className="flex items-start gap-4"
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
-                  >
-                    <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: "rgba(240, 196, 45, 0.2)" }}
-                    >
-                      <item.icon
-                        style={{ color: "var(--brand-primary)" }}
-                        size={20}
-                      />
-                    </div>
-                    <div>
-                      <p className="font-medium text-[var(--text-white)] mb-1">
-                        {item.label}
-                      </p>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="text-[var(--slate-400)] text-sm hover:text-[var(--brand-primary)] transition-colors"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-[var(--slate-400)] text-sm whitespace-pre-line">
-                          {item.value}
-                        </p>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+          <SectionHeading
+            dark
+            eyebrow="Como trabalhamos"
+            title="Do primeiro contato à entrega, sem surpresas"
+          />
+          <ProcessSteps dark />
+          <div className="mt-12 flex flex-col items-center gap-4">
+            <PrimaryButton href={wa}>Começar pela conversa com um engenheiro</PrimaryButton>
+            <CtaReassurance />
           </div>
         </div>
       </section>
+
+      <Commitments ctaHref={wa} ctaLabel="Falar com a AMG pelo WhatsApp" />
+
+      <FinalCta
+        title="Tem um projeto, uma obra ou uma vistoria pela frente?"
+        text="Conte o que você precisa. Um engenheiro da AMG avalia o caso e indica o caminho mais rápido e seguro, sem compromisso."
+        image="/images/lp/bg/armazem-equipe.jpg"
+        whatsappText="Olá! Vim pelo site e tenho um projeto para conversar com a AMG."
+      />
+
+      {/* Logos de clientes */}
+      <ClientLogos />
+
+      {/* Contato */}
+      <section id="contato" className="py-24 bg-slate-900 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_30%,rgba(240,196,45,0.12),transparent_45%)]" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-widest text-[var(--brand-primary)]">
+              Fale com a AMG
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
+              Prefere que a gente entre em contato?
+            </h2>
+            <p className="mt-5 text-lg text-white/75">
+              Deixe seus dados e um engenheiro retorna em até 1 dia útil. Se preferir, chame direto no WhatsApp.
+            </p>
+            <div className="mt-10">
+              <ContactList />
+            </div>
+          </div>
+          <LeadForm refCode={SITE_REF} assunto="Contato pelo site (página inicial)" />
+        </div>
+      </section>
+
       <Footer />
+      <FloatingWhatsApp href={wa} />
     </div>
   );
 }

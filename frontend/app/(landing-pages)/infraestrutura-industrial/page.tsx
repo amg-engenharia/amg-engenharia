@@ -230,13 +230,13 @@ function RocketIcon() {
 const transformations = [
   {
     stat: "-40%",
-    label: "Redução de custos",
+    label: "Custos operacionais",
     description:
       "Com planejamento adequado, sua unidade fabril opera com eficiência máxima",
   },
   {
     stat: "+35%",
-    label: "Produtividade",
+    label: "Produtividade da planta",
     description:
       "Layout otimizado elimina gargalos e acelera o fluxo produtivo",
   },
