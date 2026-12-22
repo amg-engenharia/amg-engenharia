@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Construção de Galpões Industriais e Centros Logísticos Turn Key",
+  title: "Galpão Pré-moldado e Industrial Turn Key em SC: Projeto, Obra e Licenças",
   description:
     "Engenharia consultiva para construção de galpões industriais, centros logísticos, ampliações industriais e empreendimentos Built to Suit (BTS). Projeto, licenciamento, execução e entrega Turn Key coordenados por uma única engenharia. Atendimento exclusivo B2B.",
   keywords: [
+    "galpão pré-moldado",
+    "galpão pré-fabricado",
+    "construção de galpão pré-moldado",
     "construção de galpões industriais",
     "construção de centros logísticos",
     "galpão industrial",

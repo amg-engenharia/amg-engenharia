@@ -279,8 +279,12 @@ const processSteps = [
 
 const faqs = [
   {
-    question: "Qual a diferença entre contratar a AMG e contratar diretamente um fabricante de pré-moldados?",
-    answer: "Um fabricante de pré-moldados fornece e monta uma estrutura. A AMG assume a responsabilidade técnica pelo empreendimento completo: projeto, licenciamento, terraplenagem, fundações, estrutura, instalações, PPCI e entrega das chaves, definindo tecnicamente a melhor tecnologia construtiva para cada operação.",
+    question: "Quanto custa um galpão pré-moldado por m²?",
+    answer: "Depende do tamanho, do pé-direito, do terreno e do que entra na obra. O preço por m² da estrutura não inclui fundação, piso, instalações, PPCI e licenças, que pesam bastante no total. No estudo de viabilidade, a AMG apresenta uma estimativa do galpão completo, sem surpresas no meio da obra.",
+  },
+  {
+    question: "Qual a diferença entre contratar só a estrutura pré-moldada e contratar a AMG?",
+    answer: "Quem contrata só a estrutura recebe pilares, vigas e cobertura montados, e ainda precisa contratar à parte o restante da obra. A AMG assume a responsabilidade técnica pelo empreendimento completo: projeto, licenciamento, terraplenagem, fundações, estrutura, instalações, PPCI e entrega das chaves, definindo tecnicamente a melhor tecnologia construtiva para cada operação.",
   },
   {
     question: "A AMG executa apenas o projeto?",
@@ -393,11 +397,9 @@ export default function ConstrucaoEAmpliacaoPage() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
             >
-              Seu galpão não começa pelo pré-moldado.
-              <br />
-              Ele começa por uma{" "}
-              <span className="text-[var(--brand-primary)]">engenharia</span>{" "}
-              capaz de integrar todas as disciplinas.
+              Seu galpão pré-moldado,{" "}
+              <span className="text-[var(--brand-primary)]">entregue pronto</span>{" "}
+              para operar.
             </motion.h1>
 
             <motion.p
@@ -406,9 +408,9 @@ export default function ConstrucaoEAmpliacaoPage() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-lg sm:text-xl text-white/70 mb-4 max-w-3xl mx-auto"
             >
-              A AMG desenvolve e entrega galpões industriais, centros logísticos e
-              ampliações industriais em regime Turn Key, coordenando todas as
-              etapas da obra — da viabilidade técnica ao projeto, da execução à
+              Estrutura, fundação, piso, cobertura, instalações, PPCI e licenças
+              em um só contrato. A AMG entrega galpões industriais, centros
+              logísticos e ampliações em regime Turn Key, da viabilidade à
               entrega das chaves.
             </motion.p>
 
@@ -490,15 +492,15 @@ export default function ConstrucaoEAmpliacaoPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <SectionTag icon={X}>O Erro Mais Comum</SectionTag>
+            <SectionTag icon={X}>O Que Ninguém Conta</SectionTag>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 max-w-4xl mx-auto leading-tight">
-              Construir um galpão envolve muito mais do que contratar um
-              fabricante de pré-moldados.
+              A estrutura pré-moldada é o começo. Para o galpão funcionar, falta
+              muito mais.
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto mt-6 text-lg">
-              Muitos clientes acreditam que contratar o fornecedor da estrutura
-              resolve toda a obra. Na prática, ainda existem diversas disciplinas
-              fundamentais para colocar o empreendimento em operação.
+              É comum achar que, contratada a estrutura, a obra está resolvida.
+              Na prática, ainda faltam várias etapas para o galpão entrar em
+              operação. Com a AMG, todas elas já fazem parte da entrega.
             </p>
           </motion.div>
 
@@ -964,16 +966,15 @@ export default function ConstrucaoEAmpliacaoPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <SectionTag icon={GitCompare}>Engenharia vs. Fornecimento</SectionTag>
+            <SectionTag icon={GitCompare}>Só a Estrutura x Galpão Pronto</SectionTag>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-3xl mx-auto leading-tight">
-              A estrutura é apenas uma parte da obra.
+              Contrate uma vez. Receba o galpão inteiro.
             </h2>
             <p className="text-white/60 max-w-2xl mx-auto mt-6 text-lg">
-              Fabricantes de pré-moldados são especialistas em fornecer
-              estruturas. A AMG é especialista em entregar empreendimentos
-              completos, definindo a melhor tecnologia construtiva para cada
-              situação — pré-moldado, estrutura metálica, concreto moldado ou
-              soluções híbridas. A decisão é sempre técnica, nunca comercial.
+              Contratar só a estrutura resolve uma parte da obra. Com a AMG, a
+              estrutura vem junto com todo o resto, e a tecnologia (pré-moldado,
+              estrutura metálica, concreto moldado ou solução híbrida) é escolhida
+              pelo que funciona melhor para a sua operação.
             </p>
           </motion.div>
 
@@ -984,10 +985,10 @@ export default function ConstrucaoEAmpliacaoPage() {
                   Critério
                 </div>
                 <div className="p-5 text-white/70 text-sm font-medium">
-                  Fabricante de Pré-Moldados
+                  Contratar só a estrutura
                 </div>
                 <div className="p-5 text-brand-primary text-sm font-bold">
-                  AMG Soluções em Engenharia
+                  Contratar a AMG
                 </div>
               </div>
               {comparisonRows.map((row, index) => (

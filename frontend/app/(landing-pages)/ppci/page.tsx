@@ -50,6 +50,8 @@ import {
   ClipboardList,
   FlaskConical,
   MapPin,
+  Zap,
+  PlugZap,
 } from "lucide-react";
 import Footer from "../../components/Footer";
 
@@ -237,7 +239,25 @@ const processSteps = [
   "Suporte",
 ];
 
+const electricalForPpci = [
+  "Alarme e detecção de incêndio",
+  "Iluminação de emergência",
+  "Alimentação elétrica da casa de bombas",
+  "Projeto elétrico compatibilizado com o PPCI",
+];
+
+const electricalGeneral = [
+  "Instalações elétricas de baixa e alta tensão",
+  "Subestação",
+  "Automação elétrica e industrial",
+  "Adequação de instalações existentes",
+];
+
 const faqs = [
+  {
+    question: "A AMG faz a parte elétrica do PPCI?",
+    answer: "Sim. Alarme e detecção, iluminação de emergência e a alimentação elétrica da casa de bombas fazem parte do mesmo projeto, executados pela mesma equipe. A AMG também atende instalações elétricas em geral: baixa e alta tensão, subestação e automação.",
+  },
   {
     question: "Meu AVCB venceu. O que fazer?",
     answer: "A AMG realiza um diagnóstico técnico da edificação para identificar o que ainda atende às normas vigentes e o que precisa de adequação, conduzindo todo o processo até a renovação do AVCB junto ao Corpo de Bombeiros Militar.",
@@ -929,6 +949,71 @@ export default function PpciPage() {
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 7b. Elétrica */}
+      <section className="py-24 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <SectionTag icon={Zap}>Engenharia Elétrica</SectionTag>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 max-w-3xl mx-auto leading-tight">
+              A parte elétrica do PPCI e da sua empresa, com a mesma equipe
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto mt-4">
+              Alarme, iluminação de emergência e bombas de incêndio dependem de uma elétrica bem projetada. A AMG cuida disso junto com o preventivo, e também das instalações elétricas da operação.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { icon: BellRing, title: "Elétrica para o PPCI", items: electricalForPpci },
+              { icon: PlugZap, title: "Elétrica industrial e predial", items: electricalGeneral },
+            ].map((col, i) => (
+              <motion.div
+                key={col.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-slate-50 rounded-2xl p-8 border border-slate-200"
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-11 h-11 rounded-xl bg-brand-primary/10 flex items-center justify-center">
+                    <col.icon size={22} className="text-brand-primary" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900">{col.title}</h3>
+                </div>
+                <ul className="space-y-3">
+                  {col.items.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-slate-700">
+                      <CheckCircle2 size={18} className="text-brand-primary mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="flex justify-center mt-12">
+            <motion.a
+              href={waLink("Quero falar sobre a parte elétrica da minha empresa")}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-xl font-bold text-lg"
+            >
+              <ArrowRight size={20} />
+              Falar sobre a parte elétrica
+            </motion.a>
           </div>
         </div>
       </section>

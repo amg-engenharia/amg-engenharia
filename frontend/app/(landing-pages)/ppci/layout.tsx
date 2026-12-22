@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Projeto e Regularização de PPCI / Sistema Preventivo Contra Incêndio",
   description:
-    "Engenharia especializada em Sistema Preventivo Contra Incêndio (SPCI/PPCI): projeto, execução, adequações, laudos e regularização junto ao Corpo de Bombeiros Militar. Do diagnóstico técnico à aprovação final. Atendimento B2B.",
+    "Engenharia especializada em Sistema Preventivo Contra Incêndio (SPCI/PPCI): projeto, execução, adequações, laudos, parte elétrica e regularização junto ao Corpo de Bombeiros Militar. Do diagnóstico técnico à aprovação final. Atendimento B2B.",
   keywords: [
     "sistema preventivo contra incêndio",
     "SPCI",
@@ -18,6 +18,10 @@ export const metadata: Metadata = {
     "rede de hidrantes",
     "sistema de alarme de incêndio",
     "iluminação de emergência",
+    "instalações elétricas",
+    "elétrica industrial",
+    "projeto elétrico",
+    "subestação",
     "sinalização de emergência",
     "engenharia contra incêndio",
     "engenharia de segurança contra incêndio",
