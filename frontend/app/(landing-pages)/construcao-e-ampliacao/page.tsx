@@ -126,6 +126,7 @@ const fragmentedDisciplines = [
   "Instalações hidráulicas",
   "SPDA",
   "PPCI",
+  "Sprinklers e hidrantes",
   "GLP",
   "Urbanização",
   "Licenciamentos",
@@ -178,6 +179,7 @@ const deliverableCards = [
   "Instalações Hidráulicas",
   "SPDA",
   "PPCI",
+  "Sprinklers e Hidrantes",
   "GLP",
   "Utilidades",
   "Urbanização",
@@ -278,6 +280,10 @@ const processSteps = [
 ];
 
 const faqs = [
+  {
+    question: "O PPCI e os sprinklers do galpão também ficam com a AMG?",
+    answer: "Sim. Sprinklers, casa de bombas, hidrantes, alarme, iluminação de emergência e a aprovação no Corpo de Bombeiros fazem parte da mesma obra, com a mesma equipe. O galpão é entregue pronto para operar.",
+  },
   {
     question: "Quanto custa um galpão pré-moldado por m²?",
     answer: "Depende do tamanho, do pé-direito, do terreno e do que entra na obra. O preço por m² da estrutura não inclui fundação, piso, instalações, PPCI e licenças, que pesam bastante no total. No estudo de viabilidade, a AMG apresenta uma estimativa do galpão completo, sem surpresas no meio da obra.",

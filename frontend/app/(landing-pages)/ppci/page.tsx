@@ -179,6 +179,8 @@ const methodologySteps = [
 const specializedServices = [
   "Projeto Preventivo",
   "Execução Completa",
+  "Sprinklers",
+  "Casa de Bombas",
   "Adequações",
   "Regularização",
   "Renovação",
@@ -193,6 +195,8 @@ const specializedServices = [
 const serviceIcons = [
   PencilRuler,
   Wrench,
+  Droplets,
+  Gauge,
   Workflow,
   ShieldCheck,
   CalendarX,
@@ -254,6 +258,10 @@ const electricalGeneral = [
 ];
 
 const faqs = [
+  {
+    question: "Vocês projetam e instalam sprinklers?",
+    answer: "Sim. A AMG atende todos os sistemas do PPCI de um galpão: sprinklers, casa de bombas, rede de hidrantes, alarme e detecção, iluminação e sinalização de emergência e extintores, do projeto à aprovação no Corpo de Bombeiros.",
+  },
   {
     question: "A AMG faz a parte elétrica do PPCI?",
     answer: "Sim. Alarme e detecção, iluminação de emergência e a alimentação elétrica da casa de bombas fazem parte do mesmo projeto, executados pela mesma equipe. A AMG também atende instalações elétricas em geral: baixa e alta tensão, subestação e automação.",
