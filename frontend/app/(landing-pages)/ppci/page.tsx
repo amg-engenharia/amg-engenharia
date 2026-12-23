@@ -381,11 +381,11 @@ export default function PpciPage() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
             >
-              A engenharia que resolve{" "}
+              Notificação dos Bombeiros, atestado vencido ou obra nova?{" "}
               <span className="text-[var(--brand-primary)]">
-                toda a regularização
+                A AMG regulariza seu PPCI
               </span>{" "}
-              do seu Sistema Preventivo Contra Incêndio.
+              do projeto à vistoria.
             </motion.h1>
 
             <motion.p
@@ -394,9 +394,9 @@ export default function PpciPage() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-lg sm:text-xl text-white/70 mb-4 max-w-3xl mx-auto"
             >
-              A AMG conduz todo o processo do PPCI — do levantamento técnico ao
-              projeto, da execução aos testes — até a aprovação final junto ao
-              Corpo de Bombeiros Militar.
+              Projeto, hidrantes, sprinklers, alarme, iluminação de emergência
+              e a parte elétrica, executados pela mesma equipe e acompanhados
+              até a aprovação no Corpo de Bombeiros Militar.
             </motion.p>
 
             <motion.p
@@ -805,7 +805,7 @@ export default function PpciPage() {
         src="extintores.jpg"
         alt="Extintores de incêndio alinhados na parede"
         eyebrow="Aprovação no Corpo de Bombeiros"
-        title="PPCI aprovado sem idas e vindas."
+        title="Do levantamento ao certificado, com uma equipe só."
         text="Cuidamos do levantamento, do projeto, da execução e da vistoria até o certificado sair."
         ctaLabel="Solicitar diagnóstico técnico"
         ctaHref={waLink("Quero solicitar um diagnóstico do meu PPCI")}

@@ -369,11 +369,10 @@ export default function LaudosEEnsaiosPage() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
             >
-              Muito além de emitir laudos.{" "}
+              O laudo que o Bombeiro e a seguradora pedem.{" "}
               <span className="text-[var(--brand-primary)]">
-                Garantimos que seus sistemas preventivos funcionem
-              </span>{" "}
-              quando realmente forem necessários.
+                E, se algo reprovar, a AMG resolve.
+              </span>
             </motion.h1>
 
             <motion.p
@@ -382,11 +381,10 @@ export default function LaudosEEnsaiosPage() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-lg sm:text-xl text-white/70 mb-4 max-w-3xl mx-auto"
             >
-              A AMG realiza ensaios técnicos, laudos, inspeções, testes de
-              desempenho e comissionamento de sistemas preventivos contra
-              incêndio, entregando diagnósticos completos, documentação técnica
-              e suporte para manter sua empresa em conformidade com as
-              exigências do Corpo de Bombeiros, seguradoras e auditorias.
+              Ensaios em campo e laudos com ART de hidrantes, sprinklers,
+              bombas, alarme e iluminação de emergência. Se o teste apontar
+              falhas, a mesma equipe encontra a causa, faz as adequações e
+              refaz o ensaio até a regularização.
             </motion.p>
 
             <motion.p
@@ -467,9 +465,9 @@ export default function LaudosEEnsaiosPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <SectionTag icon={X}>O Erro Mais Comum</SectionTag>
+            <SectionTag icon={X}>O Que Ninguém Conta</SectionTag>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 max-w-4xl mx-auto leading-tight">
-              Um documento não resolve um sistema preventivo.
+              O laudo é o começo. O que importa é o sistema funcionar.
             </h2>
           </motion.div>
 
@@ -485,7 +483,7 @@ export default function LaudosEEnsaiosPage() {
                   <AlertTriangle size={24} className="text-red-500" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900">
-                  A realidade de quem contrata apenas um laudo
+                  Quando o laudo aponta problemas
                 </h3>
               </div>
               <p className="text-slate-700 text-sm leading-relaxed mb-4">
@@ -494,9 +492,10 @@ export default function LaudosEEnsaiosPage() {
                 vistoria ou — no pior cenário — enfrentam uma emergência real.
               </p>
               <p className="text-slate-700 text-sm leading-relaxed">
-                Um laudo apenas registra a condição encontrada naquele momento.
-                Ele não explica por que o sistema falhou, nem garante que
-                continuará funcionando amanhã.
+                O laudo registra a condição encontrada naquele dia. Se algo
+                reprovar, ainda é preciso descobrir a causa, corrigir e testar
+                de novo, e é aí que muitas empresas ficam sem saber a quem
+                recorrer.
               </p>
             </motion.div>
 
@@ -515,9 +514,9 @@ export default function LaudosEEnsaiosPage() {
                 </h3>
               </div>
               <p className="text-slate-700 text-sm leading-relaxed mb-4">
-                O verdadeiro desafio está em compreender as causas das
-                inconformidades e garantir que todos os sistemas estejam
-                realmente preparados para operar quando forem necessários.
+                Você recebe o laudo com ART que precisa. Se houver
+                inconformidades, a AMG explica a causa e mostra o que fazer
+                para o sistema funcionar quando for necessário.
               </p>
               <p className="text-slate-700 text-sm leading-relaxed">
                 Por isso, a AMG atua{" "}

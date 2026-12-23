@@ -241,14 +241,14 @@ const transformations = [
       "Layout otimizado elimina gargalos e acelera o fluxo produtivo",
   },
   {
-    stat: "100%",
-    label: "Conformidade",
-    description: "Todas as normas regulamentadoras atendidas sem complicação",
+    stat: "ART",
+    label: "Em todos os serviços",
+    description: "Responsabilidade técnica registrada, pronta para auditorias e vistorias",
   },
   {
-    stat: "Zero",
-    label: "Surpresas",
-    description: "Planejamento preventivo que elimina imprevistos operacionais",
+    stat: "1",
+    label: "Engenheiro do início ao fim",
+    description: "Escopo, prazo e preço por escrito antes de começar",
   },
 ];
 
@@ -256,7 +256,7 @@ const faqs = [
   {
     question: "Quais tipos de serviços de infraestrutura a AMG realiza?",
     answer:
-      "Nossa expertise abrange todo o ecossistema industrial: reformas e ampliações estruturais, adequação de layouts fabris, recuperação de pisos de alta resistência, sistemas de linha de vida (NR-35), inspeção de vasos de pressão (NR-13), redes de utilidades (ar comprimido/gás) e adequações de PPCI. Atendemos galpões, indústrias, transportadoras e comércios de grande porte. Se o seu desafio envolve engenharia de infraestrutura, nós temos a solução.",
+      "Atuamos em toda a infraestrutura da planta: reformas e ampliações estruturais, adequação de layouts fabris, recuperação de pisos de alta resistência, sistemas de linha de vida (NR-35), inspeção de vasos de pressão (NR-13), redes de utilidades (ar comprimido/gás) e adequações de PPCI. Atendemos galpões, indústrias, transportadoras e comércios de grande porte. Se o seu desafio envolve engenharia de infraestrutura, nós temos a solução.",
   },
   {
     question: "A AMG atende reformas residenciais ou prediais comuns?",
@@ -266,7 +266,7 @@ const faqs = [
   {
     question: "Vocês trabalham com o estabelecimento em operação?",
     answer:
-      "Sim. Nossa metodologia de planejamento permite trabalhar em paralelo à sua produção, garantindo segurança para seus colaboradores e zero interrupção no fluxo de carga. Realizamos isolamento de poeira e ruído, respeitando seus turnos de trabalho.",
+      "Sim. Nossa metodologia de planejamento permite trabalhar em paralelo à sua produção, com etapas planejadas junto com você para não interromper o fluxo de carga e manter seus colaboradores seguros. Realizamos isolamento de poeira e ruído, respeitando seus turnos de trabalho.",
   },
   {
     question: "O serviço inclui a emissão de ART?",
@@ -429,11 +429,10 @@ export default function InfraestruturaIndustrialPage() {
                   transition={{ duration: 0.7, delay: 0.1 }}
                   className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
                 >
-                  Engenharia de Infraestrutura Industrial:{" "}
+                  Reforma, ampliação e adequação da sua planta{" "}
                   <span className="text-[var(--brand-primary)]">
-                    Evolua seu espaço
-                  </span>{" "}
-                  sem interromper sua produtividade
+                    sem parar a produção
+                  </span>
                 </motion.h1>
 
                 <motion.p
@@ -442,14 +441,10 @@ export default function InfraestruturaIndustrialPage() {
                   transition={{ duration: 0.7, delay: 0.2 }}
                   className="text-lg sm:text-xl text-white/70 mb-4 max-w-xl"
                 >
-                  Soluções completas em reformas, ampliações e adequações
-                  normativas para indústrias, armazéns e logística. Engenharia
-                  consultiva com
-                  <strong className="text-[var(--brand-primary)]">
-                    {" "}
-                    Inteligência Operacional Integrada
-                  </strong>
-                  .
+                  Pisos, coberturas, mezaninos, linha de vida e adequações às
+                  NRs em indústrias, armazéns e centros logísticos. Um
+                  engenheiro planeja cada etapa com você para a obra caber nos
+                  seus turnos, com ART e documentação para auditoria.
                 </motion.p>
 
                 <motion.p
@@ -469,24 +464,12 @@ export default function InfraestruturaIndustrialPage() {
                   transition={{ duration: 0.7, delay: 0.3 }}
                   className="flex items-center gap-4 mb-8"
                 >
-                  <div className="flex -space-x-3">
-                    {[1, 2, 3, 4].map((i) => (
-                      <div
-                        key={i}
-                        className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-primary)]/60 border-2 border-[var(--slate-900)] flex items-center justify-center text-[var(--slate-900)] font-bold text-sm"
-                      >
-                        {String.fromCharCode(64 + i)}
-                      </div>
-                    ))}
-                  </div>
                   <div className="text-white/80 text-sm">
                     <span className="font-semibold text-white">+150</span>{" "}
                     empresas atendidas
                     <br />
-                    <span className="text-[var(--brand-primary)]">
-                      ★★★★★
-                    </span>{" "}
-                    4.9/5 avaliação
+                    <span className="font-semibold text-white">98%</span>{" "}
+                    de clientes satisfeitos
                   </div>
                 </motion.div>
 
@@ -527,7 +510,7 @@ export default function InfraestruturaIndustrialPage() {
                         Solicite sua Avaliação Técnica
                       </h3>
                       <p className="text-white/60 mb-6">
-                        Preencha seus dados e receba em até 24h um diagnóstico
+                        Preencha seus dados e receba em até 1 dia útil o retorno de um engenheiro com um diagnóstico
                         personalizado da sua planta industrial
                       </p>
                       <form onSubmit={handleSubmit} className="space-y-4">
@@ -696,7 +679,7 @@ export default function InfraestruturaIndustrialPage() {
               Obras que param sua operação custam caro.
               <br />
               <span className="text-brand-primary">
-                Obras amadoras custam uma fortuna.
+                Obra mal planejada custa ainda mais.
               </span>
             </h2>
           </motion.div>
@@ -713,7 +696,7 @@ export default function InfraestruturaIndustrialPage() {
                 <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
                   <Flame size={24} className="text-red-400" />
                 </div>
-                <h3 className="text-xl font-bold text-red-400">O Caos</h3>
+                <h3 className="text-xl font-bold text-red-400">Sem planejamento</h3>
               </div>
               <ul className="space-y-5">
                 <li className="flex items-start gap-3">
@@ -773,7 +756,7 @@ export default function InfraestruturaIndustrialPage() {
                   <Shield size={24} className="text-green-400" />
                 </div>
                 <h3 className="text-xl font-bold text-green-400">
-                  A Tranquilidade
+                  Com a AMG
                 </h3>
               </div>
               <ul className="space-y-5">
@@ -783,7 +766,7 @@ export default function InfraestruturaIndustrialPage() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">
-                      Continuidade Garantida
+                      Operação Funcionando
                     </h4>
                     <p className="text-slate-400 text-sm">
                       Planejamento por etapas com isolamento de poeira e ruído.
@@ -797,7 +780,7 @@ export default function InfraestruturaIndustrialPage() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-white mb-1">
-                      Rastreabilidade Técnica
+                      Documentação Completa
                     </h4>
                     <p className="text-slate-400 text-sm">
                       Dossiê completo com relatórios fotográficos, laudos de
@@ -815,7 +798,7 @@ export default function InfraestruturaIndustrialPage() {
                     </h4>
                     <p className="text-slate-400 text-sm">
                       Todas as NRs atendidas: NR-10, NR-13, NR-18, NR-35.
-                      Proteção total para seu negócio.
+                      Sua empresa preparada para fiscalizações.
                     </p>
                   </div>
                 </li>
@@ -849,7 +832,7 @@ export default function InfraestruturaIndustrialPage() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-medium text-sm mb-4">
               <Settings size={16} />
-              Ecossistema de Serviços
+              O Que Fazemos
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-3xl mx-auto leading-tight">
               Soluções completas para seu ativo industrial
@@ -1371,7 +1354,7 @@ export default function InfraestruturaIndustrialPage() {
           >
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-medium text-sm mb-4">
               <Building2 size={16} />
-              DNA Industrial
+              Foco Industrial
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
               Por que a AMG?

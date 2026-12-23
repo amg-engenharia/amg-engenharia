@@ -355,11 +355,10 @@ export default function QualificacaoTermicaPage() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="text-lg sm:text-xl text-white/70 mb-4 max-w-3xl mx-auto"
             >
-              A AMG realiza estudos completos de Qualificação Térmica para
-              ambientes climatizados, refrigerados e congelados, entregando
-              documentação técnica robusta, análise de engenharia e suporte
-              consultivo para garantir conformidade perante auditorias,
-              clientes e órgãos reguladores.
+              Mapeamento térmico de câmaras frias, armazéns climatizados e
+              veículos refrigerados, com sensores calibrados RBC/Inmetro e um
+              relatório que responde às perguntas da ANVISA, dos seus clientes e
+              da ISO. Se houver desvios, explicamos a causa e como corrigir.
             </motion.p>
 
             <motion.p
@@ -440,7 +439,7 @@ export default function QualificacaoTermicaPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <SectionTag icon={ShieldAlert}>Empatia Técnica</SectionTag>
+            <SectionTag icon={ShieldAlert}>O Que Está em Jogo</SectionTag>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 max-w-3xl mx-auto leading-tight">
               Nós sabemos o que está em jogo durante uma auditoria.
             </h2>
