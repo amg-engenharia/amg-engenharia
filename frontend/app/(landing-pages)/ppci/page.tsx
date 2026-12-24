@@ -381,7 +381,7 @@ export default function PpciPage() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
             >
-              Notificação dos Bombeiros, atestado vencido ou obra nova?{" "}
+              Notificação dos Bombeiros, AVCB vencido ou obra nova?{" "}
               <span className="text-[var(--brand-primary)]">
                 A AMG regulariza seu PPCI
               </span>{" "}
